@@ -1,6 +1,7 @@
 'use client';
 
-import { useQuery } from '@tanstack/react-query';
+import { useEffect, useState } from 'react';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { format } from 'date-fns';
 import { parseAsUTC } from '@/lib/date-utils';
@@ -24,7 +25,10 @@ import {
     CardTitle,
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { getResults, getEvent } from '@/lib/api';
+import { getResults, getEvent, finalizeEvent, reopenEvent } from '@/lib/api';
+import { ConfirmedPlanCard } from '@/components/confirmed-plan-card';
+import { LockInPlanCard } from '@/components/lock-in-plan-card';
+import type { FinalizeRequest } from '@/types';
 
 export default function ResultsPage({ params }: { params: { slug: string } }) {
     const router = useRouter();
@@ -37,6 +41,21 @@ export default function ResultsPage({ params }: { params: { slug: string } }) {
     const { data: event } = useQuery({
         queryKey: ['event', params.slug],
         queryFn: () => getEvent(params.slug),
+    });
+
+    const queryClient = useQueryClient();
+    const [hostToken, setHostToken] = useState<string | null>(null);
+    useEffect(() => {
+        setHostToken(localStorage.getItem(`host_token_${params.slug}`));
+    }, [params.slug]);
+
+    const finalizeMutation = useMutation({
+        mutationFn: (body: FinalizeRequest) => finalizeEvent(params.slug, hostToken!, body),
+        onSuccess: () => queryClient.invalidateQueries({ queryKey: ['event', params.slug] }),
+    });
+    const reopenMutation = useMutation({
+        mutationFn: () => reopenEvent(params.slug, hostToken!),
+        onSuccess: () => queryClient.invalidateQueries({ queryKey: ['event', params.slug] }),
     });
 
     const handleShare = async () => {
@@ -116,6 +135,38 @@ export default function ResultsPage({ params }: { params: { slug: string } }) {
                         Here's the perfect plan for your group
                     </p>
                 </div>
+
+                {/* Host: confirmed plan / lock-in */}
+                {event?.status === 'CONFIRMED' ? (
+                    <ConfirmedPlanCard event={event}>
+                        {hostToken && (
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                disabled={reopenMutation.isPending}
+                                onClick={() => reopenMutation.mutate()}
+                            >
+                                Change plan
+                            </Button>
+                        )}
+                    </ConfirmedPlanCard>
+                ) : (
+                    hostToken && (
+                        <LockInPlanCard
+                            times={
+                                results.suggested_times?.length
+                                    ? results.suggested_times
+                                    : results.suggested_time
+                                        ? [results.suggested_time]
+                                        : []
+                            }
+                            venues={results.venue_recommendations}
+                            isPending={finalizeMutation.isPending}
+                            error={finalizeMutation.isError ? 'Could not confirm the plan. Please try again.' : null}
+                            onConfirm={(body) => finalizeMutation.mutate(body)}
+                        />
+                    )
+                )}
 
                 {/* Golden Window - Suggested Time */}
                 {results.suggested_time && (
