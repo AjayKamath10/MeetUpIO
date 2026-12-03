@@ -42,6 +42,7 @@ export interface Availability {
 export interface ParticipantCreate {
     name: string;
     location_name: string;
+    location_id?: number;
     is_host?: boolean;
     availabilities: Availability[];
 }

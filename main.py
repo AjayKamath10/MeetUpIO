@@ -26,7 +26,7 @@ async def auto_seed_locations():
         if result.scalar_one_or_none() is not None:
             return  # Already seeded
 
-        with open(data_file) as f:
+        with open(data_file, encoding="utf-8") as f:
             data = json.load(f)
 
         for row in data:

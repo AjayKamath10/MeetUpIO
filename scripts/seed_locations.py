@@ -28,13 +28,15 @@ async def seed():
     async with engine.begin() as conn:
         await conn.run_sync(SQLModel.metadata.create_all)
 
-    with open(DATA_FILE, "r") as f:
+    with open(DATA_FILE, "r", encoding="utf-8") as f:
         data = json.load(f)
 
     async with async_session() as session:
-        await session.execute(delete(Location))
+        # Replace only the cities present in the data file; other cities' rows are left alone.
+        cities = sorted({row["city"] for row in data})
+        await session.execute(delete(Location).where(Location.city.in_(cities)))  # type: ignore[attr-defined]
         await session.commit()
-        print(f"Cleared existing data. Inserting {len(data)} locations...\n")
+        print(f"Cleared rows for {len(cities)} city(ies) in the file. Inserting {len(data)} locations...\n")
 
         by_city: dict[str, list] = {}
         for row in data:

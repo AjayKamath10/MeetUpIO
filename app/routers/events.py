@@ -127,12 +127,19 @@ async def join_event(
     
     # Resolve coordinates from Location table; fall back to Bengaluru centre
     DEFAULT_LAT, DEFAULT_LNG = 12.9716, 77.5946
-    location_result = await session.execute(
-        select(Location)
-        .where(Location.area_name.ilike(participant_data.location_name))  # type: ignore[attr-defined]
-        .limit(1)
-    )
-    loc = location_result.scalar_one_or_none()
+    # Prefer the id picked in the dropdown; fall back to matching the name. The UI
+    # shows "Area, City", so only the part before the first comma is the area name.
+    loc = None
+    if participant_data.location_id is not None:
+        loc = await session.get(Location, participant_data.location_id)
+    if loc is None:
+        area_name = participant_data.location_name.split(",")[0].strip()
+        location_result = await session.execute(
+            select(Location)
+            .where(Location.area_name.ilike(area_name))  # type: ignore[attr-defined]
+            .limit(1)
+        )
+        loc = location_result.scalar_one_or_none()
     lat = loc.lat if loc else DEFAULT_LAT
     lng = loc.lng if loc else DEFAULT_LNG
     
