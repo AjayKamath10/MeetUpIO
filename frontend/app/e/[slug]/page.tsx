@@ -199,7 +199,12 @@ export default function EventPage({ params }: { params: { slug: string } }) {
                                     </div>
                                 </div>
                             </div>
-                            <Badge variant="secondary">{event.status}</Badge>
+                            <div className="flex flex-col items-end gap-1">
+                                <Badge variant="secondary">{event.status}</Badge>
+                                {event.event_type && (
+                                    <Badge variant="outline" className="capitalize">{event.event_type}</Badge>
+                                )}
+                            </div>
                         </div>
                     </CardHeader>
                 </Card>

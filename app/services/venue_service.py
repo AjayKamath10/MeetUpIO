@@ -43,6 +43,22 @@ def infer_categories(title: str) -> List[str]:
     return DEFAULT_CATEGORIES
 
 
+EVENT_TYPE_CATEGORIES = {
+    "food": ["restaurant"],
+    "coffee": ["cafe"],
+    "movies": ["movies"],
+    "sports": ["sports"],
+    "bowling": ["bowling"],
+    "arcade": ["arcade"],
+}
+
+
+def categories_for_event(event_type: Optional[str], title: str) -> List[str]:
+    if event_type in EVENT_TYPE_CATEGORIES:
+        return list(EVENT_TYPE_CATEGORIES[event_type])
+    return infer_categories(title)
+
+
 def _distance_km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
     r = 6371.0
     p1, p2 = math.radians(lat1), math.radians(lat2)

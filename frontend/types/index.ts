@@ -1,4 +1,6 @@
 // Event types
+export type EventType = 'food' | 'coffee' | 'movies' | 'sports' | 'bowling' | 'arcade';
+
 export interface Event {
     id: string;
     slug: string;
@@ -7,12 +9,14 @@ export interface Event {
     window_end: string;
     status: string;
     created_at: string;
+    event_type?: EventType | null;
 }
 
 export interface EventCreate {
     title: string;
     window_start: string;
     window_end: string;
+    event_type?: EventType | null;
 }
 
 export interface EventDetail extends Event {

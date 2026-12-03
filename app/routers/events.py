@@ -15,7 +15,7 @@ from app.schemas.participant import ParticipantCreate, ParticipantResponse, Decl
 from app.schemas.results import ResultsResponse, SuggestedTime, SuggestedLocation, VenueRecommendation
 from app.services.algorithm_service import calculate_centroid, find_overlap, find_top_windows
 from app.services.places_service import fetch_venue_recommendations
-from app.services.venue_service import find_nearby_venues, infer_categories, nearest_area_label
+from app.services.venue_service import find_nearby_venues, categories_for_event, nearest_area_label
 
 router = APIRouter(prefix="/events", tags=["events"])
 
@@ -42,7 +42,8 @@ async def create_event(
         slug=slug,
         title=event_data.title,
         window_start=window_start,
-        window_end=window_end
+        window_end=window_end,
+        event_type=event_data.event_type,
     )
     
     session.add(event)
@@ -87,6 +88,7 @@ async def get_event(
         window_end=event.window_end,
         status=event.status,
         created_at=event.created_at,
+        event_type=event.event_type,
         participants=[
             ParticipantBasic(
                 id=p.id,
@@ -297,7 +299,7 @@ async def get_results(
     venue_recommendations: list[VenueRecommendation] = []
     if centroid:
         venue_recommendations = await find_nearby_venues(
-            session, centroid["lat"], centroid["lng"], infer_categories(event.title)
+            session, centroid["lat"], centroid["lng"], categories_for_event(event.event_type, event.title)
         )
     if not venue_recommendations and centroid and settings.GOOGLE_PLACES_API_KEY:
         try:
