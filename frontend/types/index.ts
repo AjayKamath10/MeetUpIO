@@ -1,4 +1,6 @@
 // Event types
+export type EventType = 'food' | 'coffee' | 'movies' | 'sports' | 'bowling' | 'arcade';
+
 export interface Event {
     id: string;
     slug: string;
@@ -7,16 +9,32 @@ export interface Event {
     window_end: string;
     status: string;
     created_at: string;
+    event_type?: EventType | null;
+    host_token?: string; // only present on the create response
 }
 
 export interface EventCreate {
     title: string;
     window_start: string;
     window_end: string;
+    event_type?: EventType | null;
 }
 
 export interface EventDetail extends Event {
     participants: ParticipantBasic[];
+    final_start?: string | null;
+    final_end?: string | null;
+    final_venue_name?: string | null;
+    final_venue_address?: string | null;
+    final_venue_maps_url?: string | null;
+}
+
+export interface FinalizeRequest {
+    start: string;
+    end: string;
+    venue_name?: string | null;
+    venue_address?: string | null;
+    venue_maps_url?: string | null;
 }
 
 // Participant types
@@ -56,6 +74,7 @@ export interface SuggestedTime {
     start: string;
     end: string;
     participant_count: number;
+    is_full_match: boolean;
 }
 
 export interface SuggestedLocation {
@@ -78,6 +97,7 @@ export interface VenueRecommendation {
 export interface Results {
     event_title: string;
     suggested_time: SuggestedTime | null;
+    suggested_times: SuggestedTime[];
     suggested_location: SuggestedLocation | null;
     venue_recommendations: VenueRecommendation[];
     total_participants: number;

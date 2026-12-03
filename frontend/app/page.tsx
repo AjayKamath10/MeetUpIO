@@ -3,7 +3,7 @@
 import { useState, useMemo, useCallback } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
-import { Calendar, MapPin, Sparkles } from 'lucide-react';
+import { Calendar, MapPin, Sparkles, Utensils, Coffee, Film, Trophy, CircleDot, Gamepad2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
     Card,
@@ -15,13 +15,23 @@ import {
 import { Input } from '@/components/ui/input';
 import { CustomDateTimePicker } from '@/components/custom-date-time-picker';
 import { createEvent } from '@/lib/api';
-import type { EventCreate } from '@/types';
+import type { EventCreate, EventType } from '@/types';
+
+const EVENT_TYPE_OPTIONS: { value: EventType; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+    { value: 'food', label: 'Food', icon: Utensils },
+    { value: 'coffee', label: 'Coffee', icon: Coffee },
+    { value: 'movies', label: 'Movies', icon: Film },
+    { value: 'sports', label: 'Sports', icon: Trophy },
+    { value: 'bowling', label: 'Bowling', icon: CircleDot },
+    { value: 'arcade', label: 'Arcade', icon: Gamepad2 },
+];
 
 export default function HomePage() {
     const router = useRouter();
     const [title, setTitle] = useState('');
     const [windowStart, setWindowStart] = useState<Date | undefined>();
     const [windowEnd, setWindowEnd] = useState<Date | undefined>();
+    const [eventType, setEventType] = useState<EventType | null>(null);
     const [dateError, setDateError] = useState<string | null>(null);
 
     // Calculate minimum end time (30 minutes after start time)
@@ -63,6 +73,9 @@ export default function HomePage() {
     const createEventMutation = useMutation({
         mutationFn: createEvent,
         onSuccess: (data) => {
+            if (data.host_token) {
+                localStorage.setItem(`host_token_${data.slug}`, data.host_token);
+            }
             router.push(`/e/${data.slug}`);
         },
     });
@@ -95,6 +108,7 @@ export default function HomePage() {
             title,
             window_start: formatLocalDateTime(windowStart),
             window_end: formatLocalDateTime(windowEnd),
+            event_type: eventType,
         };
 
         createEventMutation.mutate(eventData);
@@ -157,6 +171,27 @@ export default function HomePage() {
                                     required
                                     className="w-full"
                                 />
+                            </div>
+
+                            <div>
+                                <label className="text-sm font-medium block mb-2">
+                                    Type of plan <span className="text-muted-foreground font-normal">(optional)</span>
+                                </label>
+                                <div className="flex flex-wrap gap-2">
+                                    {EVENT_TYPE_OPTIONS.map(({ value, label, icon: Icon }) => (
+                                        <Button
+                                            key={value}
+                                            type="button"
+                                            size="sm"
+                                            variant={eventType === value ? 'default' : 'outline'}
+                                            aria-pressed={eventType === value}
+                                            onClick={() => setEventType(eventType === value ? null : value)}
+                                        >
+                                            <Icon className="h-4 w-4 mr-1.5" />
+                                            {label}
+                                        </Button>
+                                    ))}
+                                </div>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

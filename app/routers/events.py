@@ -1,7 +1,11 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+import secrets
+from typing import Optional
+
+from fastapi import APIRouter, Depends, Header, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlmodel import select
 from uuid import uuid4
+from datetime import timezone
 from typing import List
 
 from app.core.db import get_session
@@ -10,17 +14,17 @@ from app.models.event import Event
 from app.models.participant import Participant
 from app.models.availability import Availability
 from app.models.location import Location
-from app.schemas.event import EventCreate, EventResponse, EventDetailResponse, ParticipantBasic
+from app.schemas.event import EventCreate, EventResponse, EventCreateResponse, EventDetailResponse, FinalizeRequest, ParticipantBasic
 from app.schemas.participant import ParticipantCreate, ParticipantResponse, DeclineCreate
 from app.schemas.results import ResultsResponse, SuggestedTime, SuggestedLocation, VenueRecommendation
-from app.services.algorithm_service import calculate_centroid, find_overlap
+from app.services.algorithm_service import calculate_centroid, find_overlap, find_top_windows
 from app.services.places_service import fetch_venue_recommendations
-from app.services.venue_service import find_nearby_venues, infer_categories, nearest_area_label
+from app.services.venue_service import find_nearby_venues, categories_for_event, nearest_area_label
 
 router = APIRouter(prefix="/events", tags=["events"])
 
 
-@router.post("/", response_model=EventResponse, status_code=status.HTTP_201_CREATED)
+@router.post("/", response_model=EventCreateResponse, status_code=status.HTTP_201_CREATED)
 async def create_event(
     event_data: EventCreate,
     session: AsyncSession = Depends(get_session)
@@ -42,7 +46,9 @@ async def create_event(
         slug=slug,
         title=event_data.title,
         window_start=window_start,
-        window_end=window_end
+        window_end=window_end,
+        event_type=event_data.event_type,
+        host_token=secrets.token_urlsafe(24),
     )
     
     session.add(event)
@@ -87,6 +93,12 @@ async def get_event(
         window_end=event.window_end,
         status=event.status,
         created_at=event.created_at,
+        event_type=event.event_type,
+        final_start=event.final_start,
+        final_end=event.final_end,
+        final_venue_name=event.final_venue_name,
+        final_venue_address=event.final_venue_address,
+        final_venue_maps_url=event.final_venue_maps_url,
         participants=[
             ParticipantBasic(
                 id=p.id,
@@ -98,6 +110,83 @@ async def get_event(
             for p in participants
         ]
     )
+
+
+async def _get_host_event(
+    slug: str, host_token: Optional[str], session: AsyncSession
+) -> Event:
+    """Load the event and verify the host token (404 if missing, 403 if wrong)."""
+    result = await session.execute(select(Event).where(Event.slug == slug))
+    event = result.scalar_one_or_none()
+    if not event:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Event with slug '{slug}' not found"
+        )
+    if (
+        not host_token
+        or not event.host_token
+        or not secrets.compare_digest(host_token.encode(), event.host_token.encode())
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Only the host can do this"
+        )
+    return event
+
+
+async def _event_detail(event: Event, session: AsyncSession) -> EventDetailResponse:
+    return await get_event(event.slug, session)
+
+
+@router.post("/{slug}/finalize", response_model=EventDetailResponse)
+async def finalize_event(
+    slug: str,
+    body: FinalizeRequest,
+    x_host_token: Optional[str] = Header(None),
+    session: AsyncSession = Depends(get_session)
+):
+    """Host locks in the final time and venue."""
+    event = await _get_host_event(slug, x_host_token, session)
+
+    start = body.start.replace(tzinfo=None) if body.start.tzinfo is None else body.start.astimezone(timezone.utc).replace(tzinfo=None)
+    end = body.end.replace(tzinfo=None) if body.end.tzinfo is None else body.end.astimezone(timezone.utc).replace(tzinfo=None)
+    if end <= start:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="end must be after start"
+        )
+
+    event.final_start = start
+    event.final_end = end
+    event.final_venue_name = body.venue_name
+    event.final_venue_address = body.venue_address
+    event.final_venue_maps_url = body.venue_maps_url
+    event.status = "CONFIRMED"
+    session.add(event)
+    await session.commit()
+    await session.refresh(event)
+    return await _event_detail(event, session)
+
+
+@router.post("/{slug}/reopen", response_model=EventDetailResponse)
+async def reopen_event(
+    slug: str,
+    x_host_token: Optional[str] = Header(None),
+    session: AsyncSession = Depends(get_session)
+):
+    """Host clears the final plan and reopens planning."""
+    event = await _get_host_event(slug, x_host_token, session)
+    event.final_start = None
+    event.final_end = None
+    event.final_venue_name = None
+    event.final_venue_address = None
+    event.final_venue_maps_url = None
+    event.status = "PLANNING"
+    session.add(event)
+    await session.commit()
+    await session.refresh(event)
+    return await _event_detail(event, session)
 
 
 @router.post("/{slug}/join", response_model=ParticipantResponse, status_code=status.HTTP_201_CREATED)
@@ -259,16 +348,17 @@ async def get_results(
     availabilities = list(availabilities_result.scalars().all())
     
     # Calculate suggested time
-    suggested_time = None
-    if availabilities:
-        overlap = find_overlap(availabilities)
-        if overlap:
-            suggested_time = SuggestedTime(
-                start=overlap["start"],
-                end=overlap["end"],
-                participant_count=overlap["count"]
-            )
-    
+    suggested_times = [
+        SuggestedTime(
+            start=w["start"],
+            end=w["end"],
+            participant_count=w["count"],
+            is_full_match=w["is_full_match"],
+        )
+        for w in find_top_windows(availabilities, total_participants=len(active_participants))
+    ]
+    suggested_time = suggested_times[0] if suggested_times else None
+
     # Calculate suggested location (geometric median)
     suggested_location = None
     centroid = calculate_centroid(active_participants)
@@ -296,7 +386,7 @@ async def get_results(
     venue_recommendations: list[VenueRecommendation] = []
     if centroid:
         venue_recommendations = await find_nearby_venues(
-            session, centroid["lat"], centroid["lng"], infer_categories(event.title)
+            session, centroid["lat"], centroid["lng"], categories_for_event(event.event_type, event.title)
         )
     if not venue_recommendations and centroid and settings.GOOGLE_PLACES_API_KEY:
         try:
@@ -335,6 +425,7 @@ async def get_results(
     return ResultsResponse(
         event_title=event.title,
         suggested_time=suggested_time,
+        suggested_times=suggested_times,
         suggested_location=suggested_location,
         venue_recommendations=venue_recommendations,
         total_participants=len(active_participants)

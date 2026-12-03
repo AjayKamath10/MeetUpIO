@@ -3,6 +3,7 @@ import type {
     Event,
     EventCreate,
     EventDetail,
+    FinalizeRequest,
     ParticipantCreate,
     DeclineCreate,
     Participant,
@@ -26,6 +27,31 @@ export const createEvent = async (data: EventCreate): Promise<Event> => {
 
 export const getEvent = async (slug: string): Promise<EventDetail> => {
     const response = await apiClient.get<EventDetail>(`/api/events/${slug}`);
+    return response.data;
+};
+
+export const finalizeEvent = async (
+    slug: string,
+    hostToken: string,
+    body: FinalizeRequest
+): Promise<EventDetail> => {
+    const response = await apiClient.post<EventDetail>(
+        `/api/events/${slug}/finalize`,
+        body,
+        { headers: { 'X-Host-Token': hostToken } }
+    );
+    return response.data;
+};
+
+export const reopenEvent = async (
+    slug: string,
+    hostToken: string
+): Promise<EventDetail> => {
+    const response = await apiClient.post<EventDetail>(
+        `/api/events/${slug}/reopen`,
+        undefined,
+        { headers: { 'X-Host-Token': hostToken } }
+    );
     return response.data;
 };
 

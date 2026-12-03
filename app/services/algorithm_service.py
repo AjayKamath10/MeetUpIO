@@ -160,3 +160,69 @@ def find_overlap(availabilities: List[Availability]) -> Optional[Dict]:
         "end": best_end,
         "count": max_count
     }
+
+
+def find_top_windows(
+    availabilities,
+    total_participants: int,
+    k: int = 3,
+    min_ratio: float = 0.5,
+) -> List[Dict]:
+    """
+    Return up to k non-overlapping time windows ranked by how many distinct
+    participants are free for the whole window.
+
+    Windows with fewer than ceil(min_ratio * total_participants) people
+    (and at least 1) are dropped. Ranking: count desc, duration desc, start asc.
+    Each dict has 'start', 'end', 'count' and 'is_full_match'.
+    """
+    if not availabilities or k <= 0:
+        return []
+
+    # 1. Merge each participant's slots so they count once.
+    per_person: Dict = {}
+    for a in availabilities:
+        if a.end_time > a.start_time:
+            per_person.setdefault(a.participant_id, []).append((a.start_time, a.end_time))
+
+    deltas: Dict[datetime, int] = {}
+    for slots in per_person.values():
+        slots.sort()
+        cur_s, cur_e = slots[0]
+        for s, e in slots[1:]:
+            if s <= cur_e:
+                cur_e = max(cur_e, e)
+            else:
+                deltas[cur_s] = deltas.get(cur_s, 0) + 1
+                deltas[cur_e] = deltas.get(cur_e, 0) - 1
+                cur_s, cur_e = s, e
+        deltas[cur_s] = deltas.get(cur_s, 0) + 1
+        deltas[cur_e] = deltas.get(cur_e, 0) - 1
+
+    # 2. Sweep over boundaries; merge contiguous intervals with equal count.
+    threshold = max(1, math.ceil(min_ratio * total_participants))
+    times = sorted(deltas)
+    windows: List[Dict] = []
+    count = 0
+    for i, t in enumerate(times[:-1]):
+        count += deltas[t]
+        nxt = times[i + 1]
+        if count < threshold:
+            continue
+        last = windows[-1] if windows else None
+        if last and last["end"] == t and last["count"] == count:
+            last["end"] = nxt
+        else:
+            windows.append({"start": t, "end": nxt, "count": count})
+
+    # 3. Rank and pick non-overlapping windows.
+    windows.sort(key=lambda w: (-w["count"], -(w["end"] - w["start"]), w["start"]))
+    chosen: List[Dict] = []
+    for w in windows:
+        if any(w["start"] < c["end"] and c["start"] < w["end"] for c in chosen):
+            continue
+        w["is_full_match"] = w["count"] == total_participants
+        chosen.append(w)
+        if len(chosen) >= k:
+            break
+    return chosen
