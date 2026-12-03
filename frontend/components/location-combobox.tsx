@@ -6,7 +6,7 @@ import { searchLocations, LocationResult } from '@/lib/api';
 
 interface LocationComboboxProps {
     value: string;
-    onChange: (value: string) => void;
+    onChange: (value: string, location?: LocationResult) => void;
     required?: boolean;
 }
 
@@ -74,7 +74,7 @@ export function LocationCombobox({ value, onChange, required }: LocationCombobox
     const selectLocation = useCallback((loc: LocationResult) => {
         const displayValue = `${loc.area_name}, ${loc.city}`;
         setInputValue(displayValue);
-        onChange(displayValue);
+        onChange(displayValue, loc);
         setIsOpen(false);
         setResults([]);
     }, [onChange]);

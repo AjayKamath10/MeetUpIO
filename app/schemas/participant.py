@@ -14,6 +14,8 @@ class ParticipantCreate(BaseModel):
     """Schema for adding a participant to an event."""
     name: str = Field(..., min_length=1, max_length=100)
     location_name: str = Field(..., min_length=1, max_length=200)
+    # id from /api/locations/search; the server resolves coordinates from it (preferred over name lookup)
+    location_id: Optional[int] = None
     is_host: bool = False
     availabilities: List[AvailabilityInput] = Field(..., min_items=1)
 
