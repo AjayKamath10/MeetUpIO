@@ -27,6 +27,20 @@ class EventResponse(BaseModel):
         from_attributes = True
 
 
+class EventCreateResponse(EventResponse):
+    """Create response: the only place the secret host_token is ever returned."""
+    host_token: str
+
+
+class FinalizeRequest(BaseModel):
+    """Host locks in the final plan."""
+    start: datetime
+    end: datetime
+    venue_name: Optional[str] = Field(None, max_length=300)
+    venue_address: Optional[str] = Field(None, max_length=500)
+    venue_maps_url: Optional[str] = Field(None, max_length=1000)
+
+
 class ParticipantBasic(BaseModel):
     """Basic participant info for event detail response."""
     id: UUID
@@ -50,6 +64,11 @@ class EventDetailResponse(BaseModel):
     created_at: datetime
     event_type: Optional[str] = None
     participants: List[ParticipantBasic] = []
+    final_start: Optional[datetime] = None
+    final_end: Optional[datetime] = None
+    final_venue_name: Optional[str] = None
+    final_venue_address: Optional[str] = None
+    final_venue_maps_url: Optional[str] = None
     
     class Config:
         from_attributes = True

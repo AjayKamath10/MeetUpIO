@@ -17,6 +17,13 @@ class Event(SQLModel, table=True):
     status: str = Field(default="PLANNING", max_length=50)
     created_at: datetime = Field(default_factory=datetime.utcnow)
     event_type: Optional[str] = Field(default=None, max_length=30)
+    # Host-confirmed final plan (all nullable)
+    host_token: Optional[str] = Field(default=None, max_length=64)
+    final_start: Optional[datetime] = Field(default=None)
+    final_end: Optional[datetime] = Field(default=None)
+    final_venue_name: Optional[str] = Field(default=None, max_length=300)
+    final_venue_address: Optional[str] = Field(default=None, max_length=500)
+    final_venue_maps_url: Optional[str] = Field(default=None, max_length=1000)
     
     __table_args__ = (
         Index("ix_event_slug", "slug"),

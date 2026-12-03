@@ -73,6 +73,9 @@ export default function HomePage() {
     const createEventMutation = useMutation({
         mutationFn: createEvent,
         onSuccess: (data) => {
+            if (data.host_token) {
+                localStorage.setItem(`host_token_${data.slug}`, data.host_token);
+            }
             router.push(`/e/${data.slug}`);
         },
     });

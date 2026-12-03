@@ -15,6 +15,12 @@ COLUMNS_TO_ADD: Dict[str, List[Tuple[str, str]]] = {
     "events": [
         # Feature additions append (name, "TYPE ...") tuples here.
         ("event_type", "VARCHAR(30)"),
+        ("host_token", "VARCHAR(64)"),
+        ("final_start", "TIMESTAMP"),
+        ("final_end", "TIMESTAMP"),
+        ("final_venue_name", "VARCHAR(300)"),
+        ("final_venue_address", "VARCHAR(500)"),
+        ("final_venue_maps_url", "VARCHAR(1000)"),
     ],
 }
 

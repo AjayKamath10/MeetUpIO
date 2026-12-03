@@ -19,6 +19,7 @@ import { Badge } from '@/components/ui/badge';
 import { TimeGridSelector } from '@/components/time-grid-selector';
 import { LocationCombobox } from '@/components/location-combobox';
 import { getEvent, joinEvent, declineEvent } from '@/lib/api';
+import { ConfirmedPlanCard } from '@/components/confirmed-plan-card';
 import type { Availability, ParticipantCreate } from '@/types';
 
 export default function EventPage({ params }: { params: { slug: string } }) {
@@ -131,6 +132,7 @@ export default function EventPage({ params }: { params: { slug: string } }) {
         return (
             <div className="min-h-screen bg-gradient-to-b from-green-50 to-white dark:from-gray-900 dark:to-gray-950">
                 <div className="container max-w-2xl mx-auto px-4 py-12">
+                    {event.status === 'CONFIRMED' && <ConfirmedPlanCard event={event} />}
                     <Card className="text-center shadow-lg">
                         <CardContent className="pt-8 pb-8">
                             <CheckCircle2 className="h-16 w-16 text-green-500 mx-auto mb-4" />
@@ -156,6 +158,7 @@ export default function EventPage({ params }: { params: { slug: string } }) {
         return (
             <div className="min-h-screen bg-gradient-to-b from-red-50 to-white dark:from-gray-900 dark:to-gray-950">
                 <div className="container max-w-2xl mx-auto px-4 py-12">
+                    {event.status === 'CONFIRMED' && <ConfirmedPlanCard event={event} />}
                     <Card className="text-center shadow-lg">
                         <CardContent className="pt-8 pb-8">
                             <XCircle className="h-16 w-16 text-red-400 mx-auto mb-4" />
@@ -181,6 +184,7 @@ export default function EventPage({ params }: { params: { slug: string } }) {
     return (
         <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white dark:from-gray-900 dark:to-gray-950">
             <div className="container max-w-3xl mx-auto px-4 py-8">
+                {event.status === 'CONFIRMED' && <ConfirmedPlanCard event={event} />}
                 {/* Event Header */}
                 <Card className="mb-6 shadow-lg">
                     <CardHeader>

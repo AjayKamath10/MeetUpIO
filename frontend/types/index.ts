@@ -10,6 +10,7 @@ export interface Event {
     status: string;
     created_at: string;
     event_type?: EventType | null;
+    host_token?: string; // only present on the create response
 }
 
 export interface EventCreate {
@@ -21,6 +22,19 @@ export interface EventCreate {
 
 export interface EventDetail extends Event {
     participants: ParticipantBasic[];
+    final_start?: string | null;
+    final_end?: string | null;
+    final_venue_name?: string | null;
+    final_venue_address?: string | null;
+    final_venue_maps_url?: string | null;
+}
+
+export interface FinalizeRequest {
+    start: string;
+    end: string;
+    venue_name?: string | null;
+    venue_address?: string | null;
+    venue_maps_url?: string | null;
 }
 
 // Participant types
