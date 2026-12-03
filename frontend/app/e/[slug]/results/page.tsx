@@ -188,7 +188,8 @@ export default function ResultsPage({ params }: { params: { slug: string } }) {
                     <div className="mb-6">
                         <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
                             <Utensils className="h-6 w-6" />
-                            Recommended Venues
+                            Recommended venues
+                            {results.suggested_location && ` near ${results.suggested_location.neighborhood.split(',')[0].trim()}`}
                         </h2>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                             {results.venue_recommendations.map((venue, index) => (
@@ -226,11 +227,15 @@ export default function ResultsPage({ params }: { params: { slug: string } }) {
                                             </div>
                                         )}
 
-                                        {/* Price + Maps link */}
+                                        {/* Price (when known) + Maps link */}
                                         <div className="flex items-center justify-between mt-1">
                                             <div className="flex items-center gap-1 text-sm">
-                                                <DollarSign className="h-4 w-4" />
-                                                <span>{venue.estimated_price}</span>
+                                                {venue.estimated_price && venue.estimated_price !== 'N/A' && (
+                                                    <>
+                                                        <DollarSign className="h-4 w-4" />
+                                                        <span>{venue.estimated_price}</span>
+                                                    </>
+                                                )}
                                             </div>
                                             {venue.maps_url && (
                                                 <a

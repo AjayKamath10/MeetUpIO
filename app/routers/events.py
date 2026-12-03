@@ -15,6 +15,7 @@ from app.schemas.participant import ParticipantCreate, ParticipantResponse, Decl
 from app.schemas.results import ResultsResponse, SuggestedTime, SuggestedLocation, VenueRecommendation
 from app.services.algorithm_service import calculate_centroid, find_overlap
 from app.services.places_service import fetch_venue_recommendations
+from app.services.venue_service import find_nearby_venues, infer_categories, nearest_area_label
 
 router = APIRouter(prefix="/events", tags=["events"])
 
@@ -279,16 +280,25 @@ async def get_results(
             return ((p.lat - centroid["lat"]) ** 2 + (p.lng - centroid["lng"]) ** 2) ** 0.5
 
         closest = min(active_participants, key=dist)
-        neighborhood = closest.location_name
+        # Name the meeting point after the nearest known area; fall back to the closest participant's area
+        neighborhood = (
+            await nearest_area_label(session, centroid["lat"], centroid["lng"])
+            or closest.location_name
+        )
         suggested_location = SuggestedLocation(
             lat=centroid["lat"],
             lng=centroid["lng"],
             neighborhood=neighborhood
         )
     
-    # Venue recommendations: use Google Places API if key is configured, else fall back to statics
+    # Venue recommendations: local venues table first (category inferred from the event title),
+    # then Google Places if a key is configured, then a static list.
     venue_recommendations: list[VenueRecommendation] = []
-    if centroid and settings.GOOGLE_PLACES_API_KEY:
+    if centroid:
+        venue_recommendations = await find_nearby_venues(
+            session, centroid["lat"], centroid["lng"], infer_categories(event.title)
+        )
+    if not venue_recommendations and centroid and settings.GOOGLE_PLACES_API_KEY:
         try:
             venue_recommendations = await fetch_venue_recommendations(
                 lat=centroid["lat"],

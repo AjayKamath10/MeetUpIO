@@ -22,10 +22,11 @@ class VenueRecommendation(BaseModel):
     name: str
     type: str
     description: str
-    estimated_price: str
+    estimated_price: Optional[str] = None
     address: Optional[str] = None
     rating: Optional[float] = None
     maps_url: Optional[str] = None
+    distance_km: Optional[float] = None  # straight-line distance from the meeting point
 
 
 class ResultsResponse(BaseModel):

@@ -68,7 +68,8 @@ export interface VenueRecommendation {
     name: string;
     type: string;
     description: string;
-    estimated_price: string;
+    estimated_price?: string;
+    distance_km?: number;
     address?: string;
     rating?: number;
     maps_url?: string;
