@@ -14,6 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncEngine
 COLUMNS_TO_ADD: Dict[str, List[Tuple[str, str]]] = {
     "events": [
         # Feature additions append (name, "TYPE ...") tuples here.
+        ("event_type", "VARCHAR(30)"),
     ],
 }
 

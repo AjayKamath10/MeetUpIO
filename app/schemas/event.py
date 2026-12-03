@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID
 from pydantic import BaseModel, Field
-from typing import List
+from typing import List, Literal, Optional
 
 
 class EventCreate(BaseModel):
@@ -9,6 +9,7 @@ class EventCreate(BaseModel):
     title: str = Field(..., min_length=1, max_length=200)
     window_start: datetime
     window_end: datetime
+    event_type: Optional[Literal["food", "coffee", "movies", "sports", "bowling", "arcade"]] = None
 
 
 class EventResponse(BaseModel):
@@ -20,6 +21,7 @@ class EventResponse(BaseModel):
     window_end: datetime
     status: str
     created_at: datetime
+    event_type: Optional[str] = None
     
     class Config:
         from_attributes = True
@@ -46,6 +48,7 @@ class EventDetailResponse(BaseModel):
     window_end: datetime
     status: str
     created_at: datetime
+    event_type: Optional[str] = None
     participants: List[ParticipantBasic] = []
     
     class Config:

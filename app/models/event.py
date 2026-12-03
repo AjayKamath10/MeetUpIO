@@ -16,6 +16,7 @@ class Event(SQLModel, table=True):
     window_end: datetime
     status: str = Field(default="PLANNING", max_length=50)
     created_at: datetime = Field(default_factory=datetime.utcnow)
+    event_type: Optional[str] = Field(default=None, max_length=30)
     
     __table_args__ = (
         Index("ix_event_slug", "slug"),
