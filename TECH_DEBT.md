@@ -52,6 +52,14 @@ Use Gemini (or another LLM) to generate a short, contextual summary for each ven
 
 ---
 
+### 🟠 Venue Data Enrichment (Pricing, Reviews, Open/Closed)
+
+Local venues table has no pricing, ratings or status, so the UI no longer shows price or distance.
+
+**Plan:** Use the Google Maps/Places API (or scrape, if API cost is prohibitive) to query all restaurants across Bangalore, then update the venues table with price level, reviews/rating, and whether each place is open or permanently closed. Re-run periodically to keep it fresh.
+
+---
+
 ## 📍 Suggested Location (Centroid)
 
 ### Current State

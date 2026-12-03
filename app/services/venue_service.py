@@ -106,7 +106,7 @@ async def find_nearby_venues(
         VenueRecommendation(
             name=v.name,
             type=_label(v),
-            description=f"{_label(v)} · {d:.1f} km from the meeting point",
+            description="",
             estimated_price=None,
             address=v.address,
             maps_url=_maps_url(v),

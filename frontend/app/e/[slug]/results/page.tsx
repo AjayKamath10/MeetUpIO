@@ -11,7 +11,6 @@ import {
     Share2,
     ArrowLeft,
     Utensils,
-    DollarSign,
     Star,
     ExternalLink,
     XCircle,
@@ -223,20 +222,17 @@ export default function ResultsPage({ params }: { params: { slug: string } }) {
                                         {venue.address && (
                                             <div className="flex items-start gap-1 text-sm text-muted-foreground">
                                                 <MapPin className="h-4 w-4 mt-0.5 shrink-0" />
-                                                <span>{venue.address}</span>
+                                                <span title={venue.address}>
+                                                    {venue.address.length > 50
+                                                        ? venue.address.slice(0, 50).replace(/[\s,]+\S*$/, '') + '…'
+                                                        : venue.address}
+                                                </span>
                                             </div>
                                         )}
 
                                         {/* Price (when known) + Maps link */}
                                         <div className="flex items-center justify-between mt-1">
-                                            <div className="flex items-center gap-1 text-sm">
-                                                {venue.estimated_price && venue.estimated_price !== 'N/A' && (
-                                                    <>
-                                                        <DollarSign className="h-4 w-4" />
-                                                        <span>{venue.estimated_price}</span>
-                                                    </>
-                                                )}
-                                            </div>
+                                            <div />
                                             {venue.maps_url && (
                                                 <a
                                                     href={venue.maps_url}
