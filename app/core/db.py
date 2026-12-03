@@ -1,3 +1,4 @@
+from uuid import uuid4
 from sqlmodel import SQLModel
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 from sqlalchemy.orm import sessionmaker
@@ -15,7 +16,19 @@ engine = create_async_engine(
     echo=settings.DEBUG,
     future=True,
     poolclass=NullPool if _is_postgres else None,
-    connect_args={"ssl": "require", "statement_cache_size": 0} if _is_postgres else {},
+    connect_args=(
+        {
+            "ssl": "require",
+            # Disable asyncpg's own statement cache.
+            "statement_cache_size": 0,
+            # Disable SQLAlchemy's asyncpg-dialect prepared statement cache.
+            "prepared_statement_cache_size": 0,
+            # Unique names so pgBouncer (transaction mode) never sees a name collision.
+            "prepared_statement_name_func": lambda: f"__asyncpg_{uuid4()}__",
+        }
+        if _is_postgres
+        else {}
+    ),
 )
 
 # Create async session factory
