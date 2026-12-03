@@ -146,7 +146,7 @@ export default function ResultsPage({ params }: { params: { slug: string } }) {
                                 </div>
                                 <Badge variant="secondary" className="mt-4">
                                     <Users className="h-3 w-3 mr-1" />
-                                    {results.suggested_time.participant_count} people available
+                                    {results.suggested_time.participant_count} {results.suggested_time.participant_count === 1 ? 'person' : 'people'} available
                                 </Badge>
                             </div>
                         </CardContent>
