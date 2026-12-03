@@ -7,7 +7,8 @@ from contextlib import asynccontextmanager
 from sqlmodel import select
 
 from app.core.config import settings
-from app.core.db import init_db, async_session
+from app.core.db import init_db, async_session, engine
+from app.core.migrations import ensure_columns
 from app.models.location import Location
 from app.routers import events, locations
 
@@ -44,6 +45,7 @@ async def auto_seed_locations():
 async def lifespan(app: FastAPI):
     """Lifespan events for the application."""
     await init_db()
+    await ensure_columns(engine)
     await auto_seed_locations()
     yield
     # Shutdown: Clean up resources if needed
