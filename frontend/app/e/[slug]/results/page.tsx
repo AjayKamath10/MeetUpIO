@@ -25,6 +25,7 @@ import {
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { getResults, getEvent } from '@/lib/api';
+import type { SuggestedTime } from '@/types';
 
 export default function ResultsPage({ params }: { params: { slug: string } }) {
     const router = useRouter();
@@ -117,40 +118,106 @@ export default function ResultsPage({ params }: { params: { slug: string } }) {
                     </p>
                 </div>
 
-                {/* Golden Window - Suggested Time */}
-                {results.suggested_time && (
-                    <Card className="mb-6 bg-gradient-to-br from-primary/10 to-blue-500/10 border-primary/20 shadow-lg">
-                        <CardHeader>
-                            <div className="flex items-center gap-2">
-                                <div className="p-2 bg-primary/20 rounded-full">
-                                    <Clock className="h-6 w-6 text-primary" />
-                                </div>
-                                <div>
-                                    <CardTitle>Perfect Time</CardTitle>
-                                    <CardDescription>
-                                        When everyone can make it
-                                    </CardDescription>
-                                </div>
-                            </div>
-                        </CardHeader>
-                        <CardContent>
-                            <div className="text-center py-4">
-                                <div className="text-4xl md:text-5xl font-bold text-primary mb-2">
-                                    {format(parseAsUTC(results.suggested_time.start), 'h:mm a')}
-                                    {' - '}
-                                    {format(parseAsUTC(results.suggested_time.end), 'h:mm a')}
-                                </div>
-                                <div className="text-lg text-muted-foreground">
-                                    {format(parseAsUTC(results.suggested_time.start), 'EEEE, MMMM d, yyyy')}
-                                </div>
-                                <Badge variant="secondary" className="mt-4">
-                                    <Users className="h-3 w-3 mr-1" />
-                                    {results.suggested_time.participant_count} {results.suggested_time.participant_count === 1 ? 'person' : 'people'} available
-                                </Badge>
-                            </div>
-                        </CardContent>
-                    </Card>
-                )}
+                {/* Suggested Times (ranked) */}
+                {(() => {
+                    const times = results.suggested_times ?? [];
+                    if (times.length === 0) {
+                        return (
+                            <Card className="mb-6 border-amber-200 bg-amber-50/60 dark:bg-amber-950/20 shadow-lg">
+                                <CardHeader>
+                                    <div className="flex items-center gap-2">
+                                        <div className="p-2 bg-amber-500/20 rounded-full">
+                                            <Clock className="h-6 w-6 text-amber-600" />
+                                        </div>
+                                        <div>
+                                            <CardTitle>No time works for at least half the group yet</CardTitle>
+                                            <CardDescription>
+                                                Get more people to respond with their availability and we'll find a slot.
+                                            </CardDescription>
+                                        </div>
+                                    </div>
+                                </CardHeader>
+                            </Card>
+                        );
+                    }
+                    const best = times[0];
+                    const backups = times.slice(1, 3);
+                    const total = results.total_participants;
+                    const startDate = (t: SuggestedTime) => format(parseAsUTC(t.start), 'yyyy-MM-dd');
+                    const multiDay = new Set(times.map(startDate)).size > 1;
+                    const renderBadge = (t: SuggestedTime) =>
+                        t.is_full_match ? (
+                            <Badge variant="secondary">✅ Everyone's free</Badge>
+                        ) : (
+                            <Badge variant="secondary">
+                                ⚠️ {t.participant_count} of {total} free
+                            </Badge>
+                        );
+                    return (
+                        <>
+                            <Card className="mb-6 bg-gradient-to-br from-primary/10 to-blue-500/10 border-primary/20 shadow-lg">
+                                <CardHeader>
+                                    <div className="flex items-center gap-2">
+                                        <div className="p-2 bg-primary/20 rounded-full">
+                                            <Clock className="h-6 w-6 text-primary" />
+                                        </div>
+                                        <div>
+                                            <CardTitle>{best.is_full_match ? 'Perfect Time' : 'Best Time'}</CardTitle>
+                                            <CardDescription>
+                                                {best.is_full_match
+                                                    ? 'When everyone can make it'
+                                                    : 'When the most people can make it'}
+                                            </CardDescription>
+                                        </div>
+                                    </div>
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="text-center py-4">
+                                        <div className="text-4xl md:text-5xl font-bold text-primary mb-2">
+                                            {format(parseAsUTC(best.start), 'h:mm a')}
+                                            {' - '}
+                                            {format(parseAsUTC(best.end), 'h:mm a')}
+                                        </div>
+                                        <div className="text-lg text-muted-foreground">
+                                            {format(parseAsUTC(best.start), 'EEEE, MMMM d, yyyy')}
+                                        </div>
+                                        <div className="mt-4">{renderBadge(best)}</div>
+                                    </div>
+                                </CardContent>
+                            </Card>
+
+                            {backups.length > 0 && (
+                                <Card className="mb-6 shadow-md">
+                                    <CardHeader className="pb-2">
+                                        <CardTitle className="text-lg">Backup options</CardTitle>
+                                    </CardHeader>
+                                    <CardContent>
+                                        <ul className="divide-y">
+                                            {backups.map((t) => (
+                                                <li
+                                                    key={`${t.start}-${t.end}`}
+                                                    className="flex items-center justify-between gap-3 py-2"
+                                                >
+                                                    <span className="font-medium">
+                                                        {multiDay && (
+                                                            <span className="text-muted-foreground font-normal mr-2">
+                                                                {format(parseAsUTC(t.start), 'EEE, MMM d')}
+                                                            </span>
+                                                        )}
+                                                        {format(parseAsUTC(t.start), 'h:mm a')}
+                                                        {' - '}
+                                                        {format(parseAsUTC(t.end), 'h:mm a')}
+                                                    </span>
+                                                    {renderBadge(t)}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </CardContent>
+                                </Card>
+                            )}
+                        </>
+                    );
+                })()}
 
                 {/* Suggested Location */}
                 {results.suggested_location && (

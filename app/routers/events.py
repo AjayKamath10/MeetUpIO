@@ -13,7 +13,7 @@ from app.models.location import Location
 from app.schemas.event import EventCreate, EventResponse, EventDetailResponse, ParticipantBasic
 from app.schemas.participant import ParticipantCreate, ParticipantResponse, DeclineCreate
 from app.schemas.results import ResultsResponse, SuggestedTime, SuggestedLocation, VenueRecommendation
-from app.services.algorithm_service import calculate_centroid, find_overlap
+from app.services.algorithm_service import calculate_centroid, find_overlap, find_top_windows
 from app.services.places_service import fetch_venue_recommendations
 from app.services.venue_service import find_nearby_venues, infer_categories, nearest_area_label
 
@@ -259,16 +259,17 @@ async def get_results(
     availabilities = list(availabilities_result.scalars().all())
     
     # Calculate suggested time
-    suggested_time = None
-    if availabilities:
-        overlap = find_overlap(availabilities)
-        if overlap:
-            suggested_time = SuggestedTime(
-                start=overlap["start"],
-                end=overlap["end"],
-                participant_count=overlap["count"]
-            )
-    
+    suggested_times = [
+        SuggestedTime(
+            start=w["start"],
+            end=w["end"],
+            participant_count=w["count"],
+            is_full_match=w["is_full_match"],
+        )
+        for w in find_top_windows(availabilities, total_participants=len(active_participants))
+    ]
+    suggested_time = suggested_times[0] if suggested_times else None
+
     # Calculate suggested location (geometric median)
     suggested_location = None
     centroid = calculate_centroid(active_participants)
@@ -335,6 +336,7 @@ async def get_results(
     return ResultsResponse(
         event_title=event.title,
         suggested_time=suggested_time,
+        suggested_times=suggested_times,
         suggested_location=suggested_location,
         venue_recommendations=venue_recommendations,
         total_participants=len(active_participants)

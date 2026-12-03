@@ -56,6 +56,7 @@ export interface SuggestedTime {
     start: string;
     end: string;
     participant_count: number;
+    is_full_match: boolean;
 }
 
 export interface SuggestedLocation {
@@ -78,6 +79,7 @@ export interface VenueRecommendation {
 export interface Results {
     event_title: string;
     suggested_time: SuggestedTime | null;
+    suggested_times: SuggestedTime[];
     suggested_location: SuggestedLocation | null;
     venue_recommendations: VenueRecommendation[];
     total_participants: number;
