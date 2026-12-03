@@ -116,20 +116,41 @@ async def find_nearby_venues(
     ]
 
 
+# Well-known Bengaluru areas used to name the meeting point (the locations table also holds
+# hundreds of small layouts/villages that nobody recognises).
+MAJOR_AREAS = {
+    "indiranagar", "koramangala", "hsr layout", "whitefield", "marathahalli", "jayanagar",
+    "jp nagar", "banashankari", "malleswaram", "rajajinagar", "yelahanka", "hebbal",
+    "btm layout", "bellanduru", "electronic city", "basavanagudi", "frazer town",
+    "kammanahalli", "banaswadi", "domlur", "ulsoor", "shivajinagar", "sadashivanagar",
+    "peenya", "jalahalli", "sarjapura", "bommanahalli", "hennur", "kalyan nagar",
+    "rt nagar", "mathikere", "vidyaranyapura", "sahakaranagara", "kengeri", "richmond town",
+    "kr puram", "mahadevapura", "hoodi", "varthur", "basaveshwaranagar", "nagarbhavi",
+    "rajarajeshwari nagar", "hanumanthanagar", "seshadripuram", "vasanth nagar",
+    "thanisandra", "jakkur", "c v raman nagar", "ramamurthy nagar", "madiwala",
+    "wilson garden", "brookefield", "cox town", "lingarajapuram", "chamarajpet",
+    "uttarahalli", "sanjay nagar", "brigade gateway", "devanahalli",
+}
+_DISPLAY = {"bellanduru": "Bellandur", "sarjapura": "Sarjapur", "malleswaram": "Malleshwaram",
+            "sahakaranagara": "Sahakar Nagar"}
+
+
 async def nearest_area_label(session: AsyncSession, lat: float, lng: float) -> Optional[str]:
-    """Name of the area closest to a point, e.g. "Sahakaranagara, Bengaluru" (None if nothing within 6 km)."""
+    """Name of the closest *major* area to a point, e.g. "Hebbal, Bengaluru" (None if nothing within 9 km)."""
     from app.models.location import Location
 
-    dlat = 6 / 111.0
-    dlng = 6 / (111.0 * max(math.cos(math.radians(lat)), 0.01))
+    radius = 9
+    dlat = radius / 111.0
+    dlng = radius / (111.0 * max(math.cos(math.radians(lat)), 0.01))
     result = await session.execute(
         select(Location).where(
             Location.lat.between(lat - dlat, lat + dlat),  # type: ignore[attr-defined]
             Location.lng.between(lng - dlng, lng + dlng),  # type: ignore[attr-defined]
         )
     )
-    areas = result.scalars().all()
+    areas = [a for a in result.scalars().all() if a.area_name.lower() in MAJOR_AREAS]
     if not areas:
         return None
     best = min(areas, key=lambda a: _distance_km(lat, lng, a.lat, a.lng))
-    return f"{best.area_name}, {best.city}"
+    name = _DISPLAY.get(best.area_name.lower(), best.area_name)
+    return f"{name}, {best.city}"
