@@ -8,6 +8,7 @@ class SuggestedTime(BaseModel):
     start: datetime
     end: datetime
     participant_count: int
+    is_full_match: bool = False
 
 
 class SuggestedLocation(BaseModel):
@@ -33,6 +34,7 @@ class ResultsResponse(BaseModel):
     """Schema for event results response."""
     event_title: str
     suggested_time: Optional[SuggestedTime]
+    suggested_times: List[SuggestedTime] = []
     suggested_location: Optional[SuggestedLocation]
     venue_recommendations: List[VenueRecommendation]
     total_participants: int
