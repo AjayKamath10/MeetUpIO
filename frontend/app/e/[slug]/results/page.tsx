@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { format } from 'date-fns';
@@ -30,18 +30,45 @@ import { ConfirmedPlanCard } from '@/components/confirmed-plan-card';
 import { LockInPlanCard } from '@/components/lock-in-plan-card';
 import type { FinalizeRequest, SuggestedTime } from '@/types';
 
+const POLL_MS = 8000;
+
 export default function ResultsPage({ params }: { params: { slug: string } }) {
     const router = useRouter();
 
-    const { data: results, isLoading: resultsLoading } = useQuery({
+    // "Real-time" via polling: pauses automatically while the tab is hidden and
+    // refetches on focus, so idle tabs don't hit the API.
+    const { data: results, isLoading: resultsLoading, dataUpdatedAt } = useQuery({
         queryKey: ['results', params.slug],
         queryFn: () => getResults(params.slug),
+        refetchInterval: POLL_MS,
+        refetchOnWindowFocus: true,
     });
 
     const { data: event } = useQuery({
         queryKey: ['event', params.slug],
         queryFn: () => getEvent(params.slug),
+        refetchInterval: POLL_MS,
+        refetchOnWindowFocus: true,
     });
+
+    // Briefly flash a notice when the group size changes.
+    const prevCount = useRef<number | null>(null);
+    const [joinNotice, setJoinNotice] = useState<string | null>(null);
+    useEffect(() => {
+        if (!results) return;
+        const prev = prevCount.current;
+        prevCount.current = results.total_participants;
+        if (prev !== null && results.total_participants !== prev) {
+            const diff = results.total_participants - prev;
+            setJoinNotice(
+                diff > 0
+                    ? `${diff} new ${diff === 1 ? 'response' : 'responses'} - results updated`
+                    : 'Someone dropped out - results updated'
+            );
+            const t = setTimeout(() => setJoinNotice(null), 4000);
+            return () => clearTimeout(t);
+        }
+    }, [results?.total_participants]);
 
     const queryClient = useQueryClient();
     const [hostToken, setHostToken] = useState<string | null>(null);
@@ -137,6 +164,13 @@ export default function ResultsPage({ params }: { params: { slug: string } }) {
                     <p className="text-muted-foreground">
                         Here's the perfect plan for your group
                     </p>
+                    <div className="mt-2 flex items-center justify-center gap-2 text-xs text-muted-foreground" aria-live="polite">
+                        <span className="relative flex h-2 w-2">
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75"></span>
+                            <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500"></span>
+                        </span>
+                        {joinNotice ?? `Live - updated ${dataUpdatedAt ? format(new Date(dataUpdatedAt), 'h:mm:ss a') : ''}`}
+                    </div>
                 </div>
 
                 {/* Host: confirmed plan / lock-in */}

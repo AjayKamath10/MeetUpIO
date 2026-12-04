@@ -21,10 +21,15 @@ export function LockInPlanCard({
     error?: string | null;
     onConfirm: (body: FinalizeRequest) => void;
 }) {
-    const [timeIdx, setTimeIdx] = useState(0);
-    const [venueIdx, setVenueIdx] = useState(-1); // -1 = decide later
+    // Selection is tracked by value (not index) so live re-ranking can't change what the host picked.
+    const [timeKey, setTimeKey] = useState<string | null>(null);
+    const [venueKey, setVenueKey] = useState<string | null>(null); // null = decide later
 
     if (times.length === 0) return null;
+
+    const foundTime = times.findIndex((t) => t.start === timeKey);
+    const timeIdx = foundTime >= 0 ? foundTime : 0;
+    const venueIdx = venueKey === null ? -1 : venues.findIndex((v) => v.name === venueKey);
 
     const confirm = () => {
         const t = times[timeIdx];
@@ -54,7 +59,7 @@ export function LockInPlanCard({
                 <div className="space-y-2">
                     <div className="text-sm font-semibold">Time</div>
                     {times.map((t, i) => (
-                        <button key={i} type="button" className={optionClass(i === timeIdx)} onClick={() => setTimeIdx(i)}>
+                        <button key={i} type="button" className={optionClass(i === timeIdx)} onClick={() => setTimeKey(t.start)}>
                             {format(parseAsUTC(t.start), 'EEE, MMM d')}, {format(parseAsUTC(t.start), 'h:mm a')} - {format(parseAsUTC(t.end), 'h:mm a')}
                             <span className="text-muted-foreground"> ({t.participant_count} available)</span>
                         </button>
@@ -63,12 +68,12 @@ export function LockInPlanCard({
                 <div className="space-y-2">
                     <div className="text-sm font-semibold">Venue</div>
                     {venues.map((v, i) => (
-                        <button key={i} type="button" className={optionClass(i === venueIdx)} onClick={() => setVenueIdx(i)}>
+                        <button key={i} type="button" className={optionClass(i === venueIdx)} onClick={() => setVenueKey(v.name)}>
                             {v.name}
                             {v.type && <span className="text-muted-foreground"> · {v.type}</span>}
                         </button>
                     ))}
-                    <button type="button" className={optionClass(venueIdx === -1)} onClick={() => setVenueIdx(-1)}>
+                    <button type="button" className={optionClass(venueIdx === -1)} onClick={() => setVenueKey(null)}>
                         Decide later
                     </button>
                 </div>
