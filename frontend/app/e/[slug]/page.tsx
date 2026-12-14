@@ -19,8 +19,11 @@ import { Badge } from '@/components/ui/badge';
 import { TimeGridSelector } from '@/components/time-grid-selector';
 import { LocationCombobox } from '@/components/location-combobox';
 import { getEvent, joinEvent, declineEvent } from '@/lib/api';
+import { ShareInvite } from '@/components/share-invite';
 import { ConfirmedPlanCard } from '@/components/confirmed-plan-card';
 import type { Availability, ParticipantCreate } from '@/types';
+
+const POLL_MS = 8000;
 
 export default function EventPage({ params }: { params: { slug: string } }) {
     const router = useRouter();
@@ -37,6 +40,10 @@ export default function EventPage({ params }: { params: { slug: string } }) {
     const { data: event, isLoading } = useQuery({
         queryKey: ['event', params.slug],
         queryFn: () => getEvent(params.slug),
+        // Live-ish: poll so the participant count / "Who's Coming" update as others respond.
+        // Pauses in background tabs; refetches on focus.
+        refetchInterval: POLL_MS,
+        refetchOnWindowFocus: true,
     });
 
     const joinMutation = useMutation({
@@ -203,7 +210,13 @@ export default function EventPage({ params }: { params: { slug: string } }) {
                                     </div>
                                 </div>
                             </div>
-                            <div className="flex flex-col items-end gap-1">
+                            <div className="flex flex-col items-end gap-2">
+                                <ShareInvite
+                                    slug={params.slug}
+                                    title={event.title}
+                                    windowStart={event.window_start}
+                                    windowEnd={event.window_end}
+                                />
                                 <Badge variant="secondary">{event.status}</Badge>
                                 {event.event_type && (
                                     <Badge variant="outline" className="capitalize">{event.event_type}</Badge>

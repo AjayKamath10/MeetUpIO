@@ -9,7 +9,6 @@ import {
     Clock,
     MapPin,
     Users,
-    Share2,
     ArrowLeft,
     Utensils,
     Star,
@@ -26,6 +25,7 @@ import {
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { getResults, getEvent, finalizeEvent, reopenEvent } from '@/lib/api';
+import { ShareInvite } from '@/components/share-invite';
 import { ConfirmedPlanCard } from '@/components/confirmed-plan-card';
 import { LockInPlanCard } from '@/components/lock-in-plan-card';
 import type { FinalizeRequest, SuggestedTime } from '@/types';
@@ -85,28 +85,6 @@ export default function ResultsPage({ params }: { params: { slug: string } }) {
         onSuccess: () => queryClient.invalidateQueries({ queryKey: ['event', params.slug] }),
     });
 
-    const [copied, setCopied] = useState(false);
-
-    const handleShare = async () => {
-        const url = window.location.origin + `/e/${params.slug}`;
-        if (navigator.share) {
-            try {
-                await navigator.share({
-                    title: results?.event_title || 'Join our event',
-                    text: 'Join this event on MeetUp!',
-                    url,
-                });
-            } catch (err) {
-                // User cancelled share
-            }
-        } else {
-            // Fallback: copy to clipboard
-            navigator.clipboard.writeText(url);
-            setCopied(true);
-            setTimeout(() => setCopied(false), 2000);
-        }
-    };
-
     if (resultsLoading) {
         return (
             <div className="min-h-screen flex items-center justify-center">
@@ -150,10 +128,12 @@ export default function ResultsPage({ params }: { params: { slug: string } }) {
                         <ArrowLeft className="mr-2 h-4 w-4" />
                         Back
                     </Button>
-                    <Button variant="outline" onClick={handleShare}>
-                        <Share2 className="mr-2 h-4 w-4" />
-                        {copied ? 'Link copied!' : 'Share'}
-                    </Button>
+                    <ShareInvite
+                        slug={params.slug}
+                        title={results.event_title}
+                        windowStart={event?.window_start}
+                        windowEnd={event?.window_end}
+                    />
                 </div>
 
                 {/* Title */}
@@ -476,10 +456,15 @@ export default function ResultsPage({ params }: { params: { slug: string } }) {
 
                 {/* Call to Action */}
                 <div className="mt-8 text-center">
-                    <Button size="lg" onClick={handleShare} className="shadow-lg">
-                        <Share2 className="mr-2 h-4 w-4" />
-                        {copied ? 'Link copied!' : 'Invite More People'}
-                    </Button>
+                    <ShareInvite
+                        slug={params.slug}
+                        title={results.event_title}
+                        windowStart={event?.window_start}
+                        windowEnd={event?.window_end}
+                        variant="default"
+                        size="lg"
+                        label="Invite More People"
+                    />
                 </div>
             </div>
         </div>

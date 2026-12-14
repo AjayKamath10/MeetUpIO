@@ -1,0 +1,394 @@
+﻿area_name,level,reason,kept_as
+1st Block,neighborhood,generic block/phase/sector with no area name,
+1st Block,microhood,generic block/phase/sector with no area name,
+2nd Block,neighborhood,generic block/phase/sector with no area name,
+2nd Block,microhood,generic block/phase/sector with no area name,
+3rd Block,neighborhood,generic block/phase/sector with no area name,
+4th Block,neighborhood,generic block/phase/sector with no area name,
+4th Phase,neighborhood,generic block/phase/sector with no area name,
+5th Block,neighborhood,generic block/phase/sector with no area name,
+5th Block,microhood,generic block/phase/sector with no area name,
+5th Phase,neighborhood,generic block/phase/sector with no area name,
+6th Block,neighborhood,generic block/phase/sector with no area name,
+6th Block,microhood,generic block/phase/sector with no area name,
+7th Block,microhood,generic block/phase/sector with no area name,
+8th Block,microhood,generic block/phase/sector with no area name,
+9th Block,microhood,generic block/phase/sector with no area name,
+Sector 1,microhood,generic block/phase/sector with no area name,
+Sector 1,microhood,generic block/phase/sector with no area name,
+Sector 2,microhood,generic block/phase/sector with no area name,
+Sector 2,microhood,generic block/phase/sector with no area name,
+Sector 3,microhood,generic block/phase/sector with no area name,
+Sector 3,microhood,generic block/phase/sector with no area name,
+Sector 4,microhood,generic block/phase/sector with no area name,
+Sector 4,microhood,generic block/phase/sector with no area name,
+Sector 5,microhood,generic block/phase/sector with no area name,
+Sector 5,microhood,generic block/phase/sector with no area name,
+Sector 6,microhood,generic block/phase/sector with no area name,
+Sector 6,microhood,generic block/phase/sector with no area name,
+Sector 7,microhood,generic block/phase/sector with no area name,
+Sector 7,microhood,generic block/phase/sector with no area name,
+Sector 8,microhood,generic block/phase/sector with no area name,
+Sector 9,microhood,generic block/phase/sector with no area name,
+Sector A,neighborhood,generic block/phase/sector with no area name,
+Sector B,neighborhood,generic block/phase/sector with no area name,
+Adi Chunchanagiri Ward,locality,"political ward, not a place name",
+Akash Ward,locality,"political ward, not a place name",
+Aruna Asif Ali Ward,locality,"political ward, not a place name",
+BHEL Ward,locality,"political ward, not a place name",
+Banashankari Temple Ward,locality,"political ward, not a place name",
+Bandi Reddy Circle Ward,locality,"political ward, not a place name",
+Bharath Aikya Ward,locality,"political ward, not a place name",
+D.V Gundappa Ward,locality,"political ward, not a place name",
+Da.Ra. Bendre Ward,locality,"political ward, not a place name",
+Dattatreya Ward,locality,"political ward, not a place name",
+Devagiri Temple Ward,locality,"political ward, not a place name",
+Devaraj Urs Ward,locality,"political ward, not a place name",
+Dharmagiri Ward,locality,"political ward, not a place name",
+Dharmaraya Swamy Temple Ward,locality,"political ward, not a place name",
+Dr Rajkumar Ward,locality,"political ward, not a place name",
+Dr. Puneeth Rajkumar Ward,locality,"political ward, not a place name",
+Dr. Vishnuvardhan Ward,locality,"political ward, not a place name",
+Freedom Fighter Ward,locality,"political ward, not a place name",
+Gali Anjaneya Temple Ward,locality,"political ward, not a place name",
+Ganesh Mandira Ward,locality,"political ward, not a place name",
+HMT Ward,locality,"political ward, not a place name",
+IPD Salappa Ward,locality,"political ward, not a place name",
+Jnana Bharathi Ward,locality,"political ward, not a place name",
+K Kamaraj Ward,locality,"political ward, not a place name",
+K.S. Nissar Ahmed Ward,locality,"political ward, not a place name",
+Kane Muneshwara Ward,locality,"political ward, not a place name",
+Kempambudhi Ward,locality,"political ward, not a place name",
+Krishnadevaraya ward,locality,"political ward, not a place name",
+Kuvempu Ward,locality,"political ward, not a place name",
+Maruthi Mandira Ward,locality,"political ward, not a place name",
+Nalwadi Krishnaraja Wadiyar Ward,locality,"political ward, not a place name",
+Nele Maheshwaramma Temple Ward,locality,"political ward, not a place name",
+Priyadarshini Ward,locality,"political ward, not a place name",
+Raja Kempegowda Ward,locality,"political ward, not a place name",
+Raja Mayura Varma Ward,locality,"political ward, not a place name",
+S.M Krishna Ward,locality,"political ward, not a place name",
+Sangama Ward,locality,"political ward, not a place name",
+Sangolli Rayanna Ward,locality,"political ward, not a place name",
+Shivanasamudra Ward,locality,"political ward, not a place name",
+SilverJubilee Park Ward,locality,"political ward, not a place name",
+Sri Lakshmi Devi Ward,locality,"political ward, not a place name",
+Swamy Vivekananda Ward,locality,"political ward, not a place name",
+Swatantra Palya Ward,locality,"political ward, not a place name",
+Viswamanava Kuvempu Ward,locality,"political ward, not a place name",
+Addhiganahalli,neighborhood,spelling/spacing variant,Addiganahalli
+Adigarakallahalli,neighborhood,spelling/spacing variant,Adigar Kallahalli
+Adugodi,microhood,spelling/spacing variant,A Adugodi
+Ambedkar Nagar,neighborhood,spelling/spacing variant,Ambedkarnagar
+Amrutahalli,microhood,spelling/spacing variant,Amruthahalli
+Andhapura,neighborhood,spelling/spacing variant,Andapura
+Arehalli,neighborhood,spelling/spacing variant,Are Halli
+Arkavathy Layout 2nd Block,osm_locality,spelling/spacing variant,Arkavathy Layout 22nd Block
+Ashok Nagar,microhood,spelling/spacing variant,Ashokanagar
+Ashokanagara,neighborhood,spelling/spacing variant,Ashoka Nagara
+Attiguppe,microhood,spelling/spacing variant,Attigupe
+Babusabpalya,neighborhood,spelling/spacing variant,Babusab Palya
+Bagaluru,neighborhood,spelling/spacing variant,Bagaluru
+Bande Nallasandra,neighborhood,spelling/spacing variant,Bandenallasandra
+Bandikodigehalli,neighborhood,spelling/spacing variant,Bande Kodigehalli
+Bangarappa Nagar,neighborhood,spelling/spacing variant,Bangarappa Nagara
+Bapuji Nagar,microhood,spelling/spacing variant,Bapuji Nagara
+Basaveshwara Nagara,locality,spelling/spacing variant,Basaveshwaranagar
+Bellandur,locality,spelling/spacing variant,Bellanduru
+Bettahalasuru,neighborhood,spelling/spacing variant,Betta Halasuru
+Billavaranahalli,neighborhood,spelling/spacing variant,Billamaranahalli
+Byyappanahalli,neighborhood,spelling/spacing variant,Byappanahalli
+Challagatta,neighborhood,spelling/spacing variant,Challaghatta
+Chandra Nagar,neighborhood,spelling/spacing variant,Chandranagara
+Chikkadasarahalli,neighborhood,spelling/spacing variant,Chikka Dasarahalli
+Corporation Colony,neighborhood,spelling/spacing variant,Corporation Colony
+Deepanjali Nagar,osm_locality,spelling/spacing variant,Deepanjali Nagara
+Dodda Kammanahalli,neighborhood,spelling/spacing variant,Doddakammanahalli
+Doddabidarakallu,neighborhood,spelling/spacing variant,Dodda Bidarakallu
+Doddabomasandra,microhood,spelling/spacing variant,Doddabommasandra
+Doddagubbi,neighborhood,spelling/spacing variant,Dodda Gubbi
+Doddanekundi,microhood,spelling/spacing variant,Dodda Nekkundi
+GKW Layout,neighborhood,spelling/spacing variant,GKW Layout
+GM Palya,microhood,spelling/spacing variant,G.M Palya
+Ganga Nagar,microhood,spelling/spacing variant,Ganganagar
+Garudacharpalya,neighborhood,spelling/spacing variant,Garudachar Palya
+GarvebhaviPalya,neighborhood,spelling/spacing variant,Garvebavi Palya
+Gayatri Nagar,neighborhood,spelling/spacing variant,Gayathri Nagara
+Gonigattapura,neighborhood,spelling/spacing variant,Gonighattapura
+Goragunte Palya,microhood,spelling/spacing variant,Goraguntepalya
+Guddadhahalli,neighborhood,spelling/spacing variant,Guddadahalli
+HMT Colony,neighborhood,spelling/spacing variant,HMT Colony
+Hadigondanahalli,neighborhood,spelling/spacing variant,Adigondanahalli
+Handhenahalli,neighborhood,spelling/spacing variant,Handenahalli
+Hanumantha Nagar,microhood,spelling/spacing variant,Hanumanthanagar
+Haragaddhe,neighborhood,spelling/spacing variant,Haragadde
+Harapanahalli,neighborhood,spelling/spacing variant,Harappanahalli
+Hellalige,neighborhood,spelling/spacing variant,Heelalige
+Hesaraghatta,neighborhood,spelling/spacing variant,Hesaraghatta
+Hoovinayakanahalli,neighborhood,spelling/spacing variant,Huvinayakanahalli
+Huralichikkanahalli,neighborhood,spelling/spacing variant,Hurali Chikkanahalli
+Hyarandahalli,neighborhood,spelling/spacing variant,Yarandahalli
+Ittanguru,neighborhood,spelling/spacing variant,Ittangur
+J.P Nagar,locality,spelling/spacing variant,JP Nagar
+Jantagondahalli,neighborhood,spelling/spacing variant,Jantagondanahalli
+Jarakabandekaval,neighborhood,spelling/spacing variant,Jarakabande Kaval
+Jeevan Bhima Nagar,microhood,spelling/spacing variant,Jeevan Bhimanagar
+Jogupalya,neighborhood,spelling/spacing variant,Jogpalya
+Jyothipura,neighborhood,spelling/spacing variant,Jyotipura
+Kada Agrahara,neighborhood,spelling/spacing variant,Kadagrahara
+Kada Agrahara,neighborhood,spelling/spacing variant,Kadaagrahara
+Kadasonnappanahalli,neighborhood,spelling/spacing variant,Kada Sonappana Halli
+Kajisonnenahalli,neighborhood,spelling/spacing variant,Khajisonnenahalli
+Kalyanagar,locality,spelling/spacing variant,Kalyan Nagar
+Katriguppe,neighborhood,spelling/spacing variant,Kathriguppe
+Kattariguppe,neighborhood,spelling/spacing variant,Katriguppe
+Kaveri Pura,neighborhood,spelling/spacing variant,Kaveripura
+Kempapura,neighborhood,spelling/spacing variant,Kempapure
+Ketamaranahalli,neighborhood,spelling/spacing variant,Kethamaranahalli
+Kethohalli,neighborhood,spelling/spacing variant,Ketohalli
+Kodagithirumalapaura,neighborhood,spelling/spacing variant,Kodagithirumalapaura
+Kodichikkanahalli,neighborhood,spelling/spacing variant,Kodi Chikkanahalli
+Kothanur,locality,spelling/spacing variant,Kothnur
+Kurudusonnenahalli,neighborhood,spelling/spacing variant,Kurudu Sonnenahalli
+MLA Layout,neighborhood,spelling/spacing variant,MLA Layout
+Madhagirihalli,neighborhood,spelling/spacing variant,Madhugirihalli
+Madhappanahalli,neighborhood,spelling/spacing variant,Madappanahalli
+Madhappanahalli,neighborhood,spelling/spacing variant,Madappanahalli
+Mahadevakodagehalli,neighborhood,spelling/spacing variant,Mahadeva Kodigehalli
+Malleshwaram,locality,spelling/spacing variant,Malleswaram
+Manchappanahosahalli,neighborhood,spelling/spacing variant,Manchappana Hosahalli
+Mangamannapalya,neighborhood,spelling/spacing variant,Mangammana Palya
+Manjunath Nagar,neighborhood,spelling/spacing variant,Manjunatha Nagar
+Manjunath Nagar,neighborhood,spelling/spacing variant,Manjunath Nagara
+Maragondahalli,neighborhood,spelling/spacing variant,Maragondanahalli
+Maruthi Seva Nagar,neighborhood,spelling/spacing variant,Maruthi Seva Nagara
+Matnahalli,neighborhood,spelling/spacing variant,Mattanahalli
+Mutthugadhahalli,neighborhood,spelling/spacing variant,Muthugadahalli
+NAL Layout,neighborhood,spelling/spacing variant,N.A.L Layout
+NR Colony,neighborhood,spelling/spacing variant,N.R Colony
+NS Palya,neighborhood,spelling/spacing variant,N.S Palya
+Nagadasarahalli,neighborhood,spelling/spacing variant,Nagadasanahalli
+Nagavarapalaya,neighborhood,spelling/spacing variant,Nagavarapalya
+Narayanagatta,neighborhood,spelling/spacing variant,Narayanaghatta
+Navaratna Agrahara,neighborhood,spelling/spacing variant,Navrathna Agrahara
+Nayandahalli,neighborhood,spelling/spacing variant,Nayanda Halli
+Nekkondi Dommasandra,neighborhood,spelling/spacing variant,Nekkundi Dommasandra
+Nelagedaranahalli,neighborhood,spelling/spacing variant,Nelagadaranahalli
+Nimbekayipura,neighborhood,spelling/spacing variant,Nimbekaipura
+Padmanabha Nagar,microhood,spelling/spacing variant,Padmanabhanagara
+Prakash Nagar,neighborhood,spelling/spacing variant,Prakash Nagara
+R.T Nagar,locality,spelling/spacing variant,RT Nagar
+Rajajinagara,locality,spelling/spacing variant,Rajajinagar
+Rajarajeshwari Nagara,locality,spelling/spacing variant,Rajarajeshwari Nagar
+Ramamurthy Nagara,locality,spelling/spacing variant,Ramamurthy Nagar
+Ramaswamypalya,neighborhood,spelling/spacing variant,Ramaswamy Palya
+SK Garden,neighborhood,spelling/spacing variant,S.K Garden
+Sadashiva Nagara,locality,spelling/spacing variant,Sadashivanagar
+Sadhenahalli,neighborhood,spelling/spacing variant,Sadenahalli
+Sagayapura,neighborhood,spelling/spacing variant,Sagayapuram
+Sampangi Rama Nagara,neighborhood,spelling/spacing variant,Sampangirama Nagar
+Saneguruvanahalli,neighborhood,spelling/spacing variant,Sane Guruvana Halli
+Shakambari Nagar,neighborhood,spelling/spacing variant,Shakambarinagara
+Shakthi Ganapathi Nagar,neighborhood,spelling/spacing variant,Shakthi Ganapathi Nagara
+Shanthinagar,locality,spelling/spacing variant,Shanti Nagar
+Shanubhoganahalli,neighborhood,spelling/spacing variant,Shyanuboganahalli
+Shettigere,neighborhood,spelling/spacing variant,Shettigere
+Shinganayakanahalli,neighborhood,spelling/spacing variant,Singanayakanahalli
+Someshwaranagar,neighborhood,spelling/spacing variant,Someshwara Nagara
+Srinivas Nagar,neighborhood,spelling/spacing variant,Srinivasa Nagara
+Subrahmanya Nagar,microhood,spelling/spacing variant,Subramanyanagara
+T.C Palya,locality,spelling/spacing variant,TC Palya
+Tharabanahalli,neighborhood,spelling/spacing variant,Tarabanahalli
+Tharahunase,neighborhood,spelling/spacing variant,Tarahunase
+Thimmasandra,neighborhood,spelling/spacing variant,Timmasandra
+Thorenagasandra,neighborhood,spelling/spacing variant,Thore Nagasandra
+Thyagaraja Nagar,microhood,spelling/spacing variant,Thyagarajnagar
+Tilak Nagar,neighborhood,spelling/spacing variant,Tilak Nagara
+Udaya Nagar,neighborhood,spelling/spacing variant,Uday Nagar
+VV Puram,microhood,spelling/spacing variant,V.V Puram
+Vignananagar,microhood,spelling/spacing variant,Vignananagara
+Vinayaka Nagar B Block,neighborhood,spelling/spacing variant,Vinayaka Nagar A Block
+Vinayaka Nagara,neighborhood,spelling/spacing variant,Vinayakanagar
+Vishwanath Nagenahalli,microhood,spelling/spacing variant,Vishwanatha Nagenahalli
+Yeshwanthpura,locality,spelling/spacing variant,Yeswanthpur
+ಕೆಂಚನಪಾಳ್ಯ,locality,spelling/spacing variant,ಕಲ್ಲೇಗೌಡನ ಪಾಳ್ಯ
+ಗೋಲ್ಲಹಳ್ಲಿ,locality,spelling/spacing variant,ಕಲ್ಲೇಗೌಡನ ಪಾಳ್ಯ
+ತೋಟಗೆರೆ,locality,spelling/spacing variant,ತಿರುಮಲಪುರ
+Beguru,locality,duplicate name (names must be unique),"Beguru @ 12.875,77.623 [11 km from centre]; dropped @ 13.183,77.681 [25 km]"
+Beguru,locality,duplicate name (names must be unique),"Beguru @ 12.875,77.623 [11 km from centre]; dropped @ 13.138,77.843 [33 km]"
+Bharathi Nagar,osm_suburb,duplicate name (names must be unique),"Bharathi Nagar @ 12.990,77.610 [3 km from centre]; dropped @ 13.140,77.621 [19 km]"
+Challaghatta,macrohood,duplicate name (names must be unique),"Challaghatta @ 12.945,77.652 [7 km from centre]; dropped @ 12.896,77.454 [17 km]"
+Gandhinagar,neighborhood,duplicate name (names must be unique),"Gandhinagar @ 12.977,77.580 [2 km from centre]; dropped @ 13.099,77.595 [14 km]"
+Haralur,locality,duplicate name (names must be unique),"Haralur @ 12.904,77.665 [11 km from centre]; dropped @ 13.218,77.759 [33 km]"
+Indiranagar,neighborhood,duplicate name (names must be unique),"Indiranagar @ 12.973,77.640 [5 km from centre]; dropped @ 12.996,77.545 [6 km]"
+Kasavanahalli,locality,duplicate name (names must be unique),"Kasavanahalli @ 12.898,77.675 [12 km from centre]; dropped @ 13.241,77.568 [30 km]"
+Agara,neighborhood,duplicate name (names must be unique),"Agara @ 12.909,77.644 [9 km from centre]; dropped @ 13.039,77.647 [9 km]"
+Agara,locality,duplicate name (names must be unique),"Agara @ 12.909,77.644 [9 km from centre]; dropped @ 12.845,77.488 [18 km]"
+Arakere,locality,duplicate name (names must be unique),"Arakere @ 12.885,77.603 [10 km from centre]; dropped @ 13.199,77.535 [26 km]"
+Arasanahalli,locality,duplicate name (names must be unique),"Arasanahalli @ 13.237,77.643 [30 km from centre]; dropped @ 13.202,77.800 [34 km]"
+Ashwath Nagar,neighborhood,duplicate name (names must be unique),"Ashwath Nagar @ 12.958,77.703 [12 km from centre]; dropped @ 13.025,77.579 [6 km]"
+Ashwath Nagar,neighborhood,duplicate name (names must be unique),"Ashwath Nagar @ 12.958,77.703 [12 km from centre]; dropped @ 13.047,77.632 [9 km]"
+Attibele,locality,duplicate name (names must be unique),"Attibele @ 12.775,77.771 [29 km from centre]; dropped @ 13.169,77.795 [31 km]"
+Avalahalli,locality,duplicate name (names must be unique),"Avalahalli @ 12.946,77.541 [6 km from centre]; dropped @ 13.035,77.737 [17 km]"
+Avalahalli,locality,duplicate name (names must be unique),"Avalahalli @ 12.946,77.541 [6 km from centre]; dropped @ 13.134,77.561 [18 km]"
+Avalahalli,neighborhood,duplicate name (names must be unique),"Avalahalli @ 12.946,77.541 [6 km from centre]; dropped @ 12.873,77.712 [17 km]"
+Basavanapura,locality,duplicate name (names must be unique),"Basavanapura @ 13.009,77.711 [13 km from centre]; dropped @ 13.225,77.576 [28 km]"
+Bendiganahalli,locality,duplicate name (names must be unique),"Bendiganahalli @ 13.068,77.758 [21 km from centre]; dropped @ 13.217,77.834 [38 km]"
+Bendiganahalli,neighborhood,duplicate name (names must be unique),"Bendiganahalli @ 13.068,77.758 [21 km from centre]; dropped @ 12.813,77.738 [23 km]"
+Bettahalli,locality,duplicate name (names must be unique),"Bettahalli @ 13.017,77.437 [18 km from centre]; dropped @ 13.182,77.822 [34 km]"
+Bhuvaneshwari Nagar,neighborhood,duplicate name (names must be unique),"Bhuvaneshwari Nagar @ 12.972,77.560 [4 km from centre]; dropped @ 12.923,77.549 [7 km]"
+Bommanahalli,locality,duplicate name (names must be unique),"Bommanahalli @ 12.903,77.623 [8 km from centre]; dropped @ 13.236,77.759 [34 km]"
+Bylahalli,neighborhood,duplicate name (names must be unique),"Bylahalli @ 13.169,77.681 [24 km from centre]; dropped @ 12.813,77.797 [28 km]"
+Byrasandra,neighborhood,duplicate name (names must be unique),"Byrasandra @ 12.934,77.588 [4 km from centre]; dropped @ 12.982,77.666 [8 km]"
+Channahalli,locality,duplicate name (names must be unique),"Channahalli @ 13.177,77.627 [23 km from centre]; dropped @ 13.213,77.749 [32 km]"
+Channasandra,locality,duplicate name (names must be unique),"Channasandra @ 12.903,77.520 [11 km from centre]; dropped @ 12.980,77.768 [19 km]"
+Channasandra,neighborhood,duplicate name (names must be unique),"Channasandra @ 12.903,77.520 [11 km from centre]; dropped @ 13.203,77.510 [27 km]"
+Chikkanahalli,neighborhood,duplicate name (names must be unique),"Chikkanahalli @ 13.187,77.688 [26 km from centre]; dropped @ 12.786,77.788 [29 km]"
+Chokkanahalli,locality,duplicate name (names must be unique),"Chokkanahalli @ 13.085,77.626 [13 km from centre]; dropped @ 13.113,77.687 [19 km]"
+Chokkanahalli,neighborhood,duplicate name (names must be unique),"Chokkanahalli @ 13.085,77.626 [13 km from centre]; dropped @ 13.171,77.620 [22 km]"
+Chokkanahalli,neighborhood,duplicate name (names must be unique),"Chokkanahalli @ 13.085,77.626 [13 km from centre]; dropped @ 13.180,77.541 [24 km]"
+Chokkasandra,neighborhood,duplicate name (names must be unique),"Chokkasandra @ 13.041,77.511 [12 km from centre]; dropped @ 12.872,77.726 [18 km]"
+Dasarahalli,neighborhood,duplicate name (names must be unique),"Dasarahalli @ 13.046,77.518 [12 km from centre]; dropped @ 12.978,77.543 [6 km]"
+Dasarahalli,neighborhood,duplicate name (names must be unique),"Dasarahalli @ 13.046,77.518 [12 km from centre]; dropped @ 13.056,77.612 [10 km]"
+Dasarahalli,locality,duplicate name (names must be unique),"Dasarahalli @ 13.046,77.518 [12 km from centre]; dropped @ 13.099,77.836 [30 km]"
+Devasandra,locality,duplicate name (names must be unique),"Devasandra @ 13.004,77.706 [13 km from centre]; dropped @ 12.757,77.647 [24 km]"
+Dommasandra,neighborhood,duplicate name (names must be unique),"Dommasandra @ 12.880,77.745 [19 km from centre]; dropped @ 13.012,77.742 [17 km]"
+Dyavasandra,neighborhood,duplicate name (names must be unique),"Dyavasandra @ 13.201,77.841 [37 km from centre]; dropped @ 12.758,77.647 [24 km]"
+Geddalahalli,microhood,duplicate name (names must be unique),"Geddalahalli @ 13.037,77.568 [8 km from centre]; dropped @ 13.049,77.645 [10 km]"
+Giddenahalli,neighborhood,duplicate name (names must be unique),"Giddenahalli @ 12.993,77.419 [19 km from centre]; dropped @ 12.752,77.619 [24 km]"
+Giddenahalli,neighborhood,duplicate name (names must be unique),"Giddenahalli @ 12.993,77.419 [19 km from centre]; dropped @ 12.782,77.761 [28 km]"
+Gollahalli,locality,duplicate name (names must be unique),"Gollahalli @ 13.083,77.676 [15 km from centre]; dropped @ 13.151,77.725 [24 km]"
+Gollahalli,locality,duplicate name (names must be unique),"Gollahalli @ 13.083,77.676 [15 km from centre]; dropped @ 13.148,77.418 [27 km]"
+Gollahalli,neighborhood,duplicate name (names must be unique),"Gollahalli @ 13.083,77.676 [15 km from centre]; dropped @ 12.822,77.585 [17 km]"
+Gollahalli,neighborhood,duplicate name (names must be unique),"Gollahalli @ 13.083,77.676 [15 km from centre]; dropped @ 12.831,77.666 [17 km]"
+Gopalapura,locality,duplicate name (names must be unique),"Gopalapura @ 13.133,77.687 [21 km from centre]; dropped @ 13.141,77.428 [26 km]"
+Gopasandra,neighborhood,duplicate name (names must be unique),"Gopasandra @ 13.234,77.827 [38 km from centre]; dropped @ 12.847,77.737 [21 km]"
+Gunduru,neighborhood,duplicate name (names must be unique),"Gunduru @ 12.876,77.838 [28 km from centre]; dropped @ 13.086,77.710 [18 km]"
+Handenahalli,locality,duplicate name (names must be unique),"Handenahalli @ 12.826,77.767 [25 km from centre]; dropped @ 12.959,77.848 [27 km]"
+Hanumanthanagar,neighborhood,duplicate name (names must be unique),"Hanumanthanagar @ 12.943,77.558 [5 km from centre]; dropped @ 13.061,77.669 [13 km]"
+Harohalli,locality,duplicate name (names must be unique),"Harohalli @ 13.131,77.580 [18 km from centre]; dropped @ 12.958,77.786 [21 km]"
+Harohalli,neighborhood,duplicate name (names must be unique),"Harohalli @ 13.131,77.580 [18 km from centre]; dropped @ 12.862,77.724 [19 km]"
+Hegganahalli,locality,duplicate name (names must be unique),"Hegganahalli @ 13.003,77.511 [10 km from centre]; dropped @ 13.219,77.610 [27 km]"
+Hosahalli,locality,duplicate name (names must be unique),"Hosahalli @ 12.966,77.541 [6 km from centre]; dropped @ 13.141,77.642 [19 km]"
+Hosahalli,locality,duplicate name (names must be unique),"Hosahalli @ 12.966,77.541 [6 km from centre]; dropped @ 12.969,77.833 [26 km]"
+Hosahalli,neighborhood,duplicate name (names must be unique),"Hosahalli @ 12.966,77.541 [6 km from centre]; dropped @ 12.796,77.677 [21 km]"
+Hosahalli,neighborhood,duplicate name (names must be unique),"Hosahalli @ 12.966,77.541 [6 km from centre]; dropped @ 12.851,77.759 [22 km]"
+Hosapalya,neighborhood,duplicate name (names must be unique),"Hosapalya @ 12.897,77.650 [10 km from centre]; dropped @ 12.842,77.483 [19 km]"
+Huskuru,locality,duplicate name (names must be unique),"Huskuru @ 13.062,77.763 [21 km from centre]; dropped @ 13.124,77.431 [24 km]"
+Huskuru,neighborhood,duplicate name (names must be unique),"Huskuru @ 13.062,77.763 [21 km from centre]; dropped @ 12.859,77.709 [18 km]"
+Ittamadu,locality,duplicate name (names must be unique),"Ittamadu @ 12.923,77.542 [8 km from centre]; dropped @ 12.757,77.403 [32 km]"
+Kacharakanahalli,locality,duplicate name (names must be unique),"Kacharakanahalli @ 13.022,77.631 [7 km from centre]; dropped @ 12.996,77.815 [24 km]"
+Kadirenahalli,locality,duplicate name (names must be unique),"Kadirenahalli @ 12.918,77.561 [7 km from centre]; dropped @ 12.783,77.468 [25 km]"
+Kaggalipura,neighborhood,duplicate name (names must be unique),"Kaggalipura @ 12.809,77.510 [20 km from centre]; dropped @ 12.856,77.725 [19 km]"
+Kalkere,locality,duplicate name (names must be unique),"Kalkere @ 13.034,77.677 [11 km from centre]; dropped @ 12.832,77.589 [16 km]"
+Kammasandra,locality,duplicate name (names must be unique),"Kammasandra @ 13.035,77.439 [18 km from centre]; dropped @ 13.150,77.782 [28 km]"
+Kammasandra,neighborhood,duplicate name (names must be unique),"Kammasandra @ 13.035,77.439 [18 km from centre]; dropped @ 13.079,77.714 [18 km]"
+Kammasandra,neighborhood,duplicate name (names must be unique),"Kammasandra @ 13.035,77.439 [18 km from centre]; dropped @ 12.861,77.742 [20 km]"
+Kannamangala,locality,duplicate name (names must be unique),"Kannamangala @ 13.024,77.767 [20 km from centre]; dropped @ 13.215,77.667 [28 km]"
+Kannamangala,locality,duplicate name (names must be unique),"Kannamangala @ 13.024,77.767 [20 km from centre]; dropped @ 13.189,77.418 [31 km]"
+Kaveri Nagara,neighborhood,duplicate name (names must be unique),"Kaveri Nagara @ 12.998,77.705 [12 km from centre]; dropped @ 12.957,77.655 [7 km]"
+Kempapura,neighborhood,duplicate name (names must be unique),"Kempapura @ 13.053,77.604 [9 km from centre]; dropped @ 12.946,77.673 [9 km]"
+Kempapura,locality,duplicate name (names must be unique),"Kempapura @ 13.053,77.604 [9 km from centre]; dropped @ 13.131,77.802 [29 km]"
+KHB Colony,osm_locality,duplicate name (names must be unique),"KHB Colony @ 12.984,77.534 [7 km from centre]; dropped @ 12.935,77.618 [5 km]"
+Kodigehalli,locality,duplicate name (names must be unique),"Kodigehalli @ 13.060,77.577 [10 km from centre]; dropped @ 13.003,77.727 [15 km]"
+Kodigehalli,neighborhood,duplicate name (names must be unique),"Kodigehalli @ 13.060,77.577 [10 km from centre]; dropped @ 12.977,77.465 [14 km]"
+Kodihalli,locality,duplicate name (names must be unique),"Kodihalli @ 12.964,77.646 [6 km from centre]; dropped @ 13.019,77.812 [24 km]"
+Kodihalli,locality,duplicate name (names must be unique),"Kodihalli @ 12.964,77.646 [6 km from centre]; dropped @ 13.189,77.455 [29 km]"
+Kodipalya,locality,duplicate name (names must be unique),"Kodipalya @ 12.900,77.487 [14 km from centre]; dropped @ 12.782,77.452 [26 km]"
+Kodipalya,locality,duplicate name (names must be unique),"Kodipalya @ 12.900,77.487 [14 km from centre]; dropped @ 13.210,77.452 [31 km]"
+Kommasandra,neighborhood,duplicate name (names must be unique),"Kommasandra @ 12.861,77.741 [20 km from centre]; dropped @ 12.833,77.692 [19 km]"
+Kuduregere,locality,duplicate name (names must be unique),"Kuduregere @ 13.076,77.472 [18 km from centre]; dropped @ 13.186,77.610 [24 km]"
+Kurubarahalli,neighborhood,duplicate name (names must be unique),"Kurubarahalli @ 13.102,77.799 [26 km from centre]; dropped @ 12.967,77.412 [20 km]"
+Kutaganahalli,neighborhood,duplicate name (names must be unique),"Kutaganahalli @ 12.889,77.802 [24 km from centre]; dropped @ 12.833,77.769 [24 km]"
+Lakshmipura,locality,duplicate name (names must be unique),"Lakshmipura @ 13.088,77.531 [15 km from centre]; dropped @ 13.037,77.462 [16 km]"
+Lakshmipura,neighborhood,duplicate name (names must be unique),"Lakshmipura @ 13.088,77.531 [15 km from centre]; dropped @ 12.822,77.595 [17 km]"
+Lakshmisagara,neighborhood,duplicate name (names must be unique),"Lakshmisagara @ 12.811,77.724 [23 km from centre]; dropped @ 13.154,77.586 [20 km]"
+Madappanahalli,locality,duplicate name (names must be unique),"Madappanahalli @ 13.155,77.540 [21 km from centre]; dropped @ 12.923,77.812 [24 km]"
+Madiwala,neighborhood,duplicate name (names must be unique),"Madiwala @ 12.922,77.618 [6 km from centre]; dropped @ 12.765,77.720 [27 km]"
+Mallasandra,locality,duplicate name (names must be unique),"Mallasandra @ 13.055,77.516 [13 km from centre]; dropped @ 13.008,77.784 [21 km]"
+Maragondanahalli,locality,duplicate name (names must be unique),"Maragondanahalli @ 13.038,77.693 [13 km from centre]; dropped @ 12.932,77.425 [19 km]"
+Maragondanahalli,locality,duplicate name (names must be unique),"Maragondanahalli @ 13.038,77.693 [13 km from centre]; dropped @ 13.204,77.576 [26 km]"
+Maragondanahalli,neighborhood,duplicate name (names must be unique),"Maragondanahalli @ 13.038,77.693 [13 km from centre]; dropped @ 12.831,77.656 [17 km]"
+Marasandra,locality,duplicate name (names must be unique),"Marasandra @ 13.104,77.711 [19 km from centre]; dropped @ 13.224,77.550 [28 km]"
+Marasandra,locality,duplicate name (names must be unique),"Marasandra @ 13.104,77.711 [19 km from centre]; dropped @ 13.200,77.443 [30 km]"
+Marenahalli,microhood,duplicate name (names must be unique),"Marenahalli @ 12.969,77.531 [7 km from centre]; dropped @ 12.918,77.592 [6 km]"
+Marenahalli,locality,duplicate name (names must be unique),"Marenahalli @ 12.969,77.531 [7 km from centre]; dropped @ 13.120,77.679 [19 km]"
+Muthkuru,locality,duplicate name (names must be unique),"Muthkuru @ 13.157,77.509 [23 km from centre]; dropped @ 12.956,77.807 [23 km]"
+Nagenahalli,locality,duplicate name (names must be unique),"Nagenahalli @ 13.131,77.575 [18 km from centre]; dropped @ 13.174,77.760 [29 km]"
+Nagenahalli,locality,duplicate name (names must be unique),"Nagenahalli @ 13.131,77.575 [18 km from centre]; dropped @ 13.199,77.402 [33 km]"
+Narasipura,locality,duplicate name (names must be unique),"Narasipura @ 12.977,77.494 [11 km from centre]; dropped @ 13.110,77.463 [21 km]"
+Pai Layout,osm_locality,duplicate name (names must be unique),"Pai Layout @ 12.993,77.667 [8 km from centre]; dropped @ 12.982,77.748 [17 km]"
+Papanahalli,neighborhood,duplicate name (names must be unique),"Papanahalli @ 13.213,77.802 [35 km from centre]; dropped @ 13.177,77.605 [23 km]"
+Puttenahalli,neighborhood,duplicate name (names must be unique),"Puttenahalli @ 12.895,77.585 [9 km from centre]; dropped @ 13.110,77.581 [15 km]"
+Rayasandra,locality,duplicate name (names must be unique),"Rayasandra @ 12.877,77.682 [14 km from centre]; dropped @ 13.220,77.726 [31 km]"
+RBI Colony,osm_locality,duplicate name (names must be unique),"RBI Colony @ 13.029,77.589 [6 km from centre]; dropped @ 12.931,77.593 [5 km]"
+Seegehalli,locality,duplicate name (names must be unique),"Seegehalli @ 13.016,77.717 [14 km from centre]; dropped @ 13.012,77.765 [19 km]"
+Seegehalli,neighborhood,duplicate name (names must be unique),"Seegehalli @ 13.016,77.717 [14 km from centre]; dropped @ 12.814,77.458 [23 km]"
+Shettihalli,locality,duplicate name (names must be unique),"Shettihalli @ 13.059,77.526 [12 km from centre]; dropped @ 12.753,77.731 [28 km]"
+Sompura,locality,duplicate name (names must be unique),"Sompura @ 12.878,77.497 [15 km from centre]; dropped @ 12.868,77.774 [23 km]"
+Sonnenahalli,locality,duplicate name (names must be unique),"Sonnenahalli @ 12.943,77.480 [13 km from centre]; dropped @ 13.207,77.492 [28 km]"
+Srinivasapura,locality,duplicate name (names must be unique),"Srinivasapura @ 12.908,77.512 [11 km from centre]; dropped @ 13.106,77.624 [15 km]"
+Srinivasapura,neighborhood,duplicate name (names must be unique),"Srinivasapura @ 12.908,77.512 [11 km from centre]; dropped @ 13.127,77.407 [27 km]"
+Sunkadakatte,neighborhood,duplicate name (names must be unique),"Sunkadakatte @ 12.995,77.502 [10 km from centre]; dropped @ 12.759,77.515 [25 km]"
+Tavarekere,locality,duplicate name (names must be unique),"Tavarekere @ 12.922,77.610 [6 km from centre]; dropped @ 12.964,77.401 [21 km]"
+Thindlu,locality,duplicate name (names must be unique),"Thindlu @ 13.074,77.567 [12 km from centre]; dropped @ 12.859,77.804 [26 km]"
+Thirumenahalli,locality,duplicate name (names must be unique),"Thirumenahalli @ 13.090,77.633 [14 km from centre]; dropped @ 13.111,77.753 [23 km]"
+Timmasandra,locality,duplicate name (names must be unique),"Timmasandra @ 13.172,77.581 [22 km from centre]; dropped @ 13.124,77.770 [25 km]"
+Vabasandra,neighborhood,duplicate name (names must be unique),"Vabasandra @ 13.122,77.780 [26 km from centre]; dropped @ 12.810,77.652 [19 km]"
+Vaddarahalli,neighborhood,duplicate name (names must be unique),"Vaddarahalli @ 13.015,77.450 [16 km from centre]; dropped @ 12.752,77.527 [25 km]"
+Vaderahalli,neighborhood,duplicate name (names must be unique),"Vaderahalli @ 13.095,77.538 [15 km from centre]; dropped @ 13.063,77.691 [15 km]"
+Vaderahalli,locality,duplicate name (names must be unique),"Vaderahalli @ 13.095,77.538 [15 km from centre]; dropped @ 13.099,77.453 [21 km]"
+Vaderahalli,neighborhood,duplicate name (names must be unique),"Vaderahalli @ 13.095,77.538 [15 km from centre]; dropped @ 12.830,77.600 [16 km]"
+Venkatapura,neighborhood,duplicate name (names must be unique),"Venkatapura @ 13.114,77.782 [26 km from centre]; dropped @ 12.884,77.470 [17 km]"
+Vinayaka Layout,neighborhood,duplicate name (names must be unique),"Vinayaka Layout @ 12.968,77.512 [9 km from centre]; dropped @ 12.973,77.703 [12 km]"
+Vinayaka Layout,neighborhood,duplicate name (names must be unique),"Vinayaka Layout @ 12.968,77.512 [9 km from centre]; dropped @ 13.114,77.578 [16 km]"
+Vinayaka Layout,neighborhood,duplicate name (names must be unique),"Vinayaka Layout @ 12.968,77.512 [9 km from centre]; dropped @ 12.969,77.752 [17 km]"
+Vinayaka Nagara,locality,duplicate name (names must be unique),"Vinayaka Nagara @ 13.083,77.545 [14 km from centre]; dropped @ 12.903,77.429 [19 km]"
+Vinayakanagar,neighborhood,duplicate name (names must be unique),"Vinayakanagar @ 12.958,77.609 [2 km from centre]; dropped @ 12.965,77.754 [17 km]"
+AECS Layout,microhood,duplicate name (names must be unique),"AECS Layout @ 13.031,77.575 [7 km from centre]; dropped @ 12.964,77.713 [13 km]"
+Akshaya Nagar,neighborhood,duplicate name (names must be unique),"Akshaya Nagar @ 13.020,77.683 [11 km from centre]; dropped @ 13.099,77.566 [14 km]"
+Anchepalya,microhood,duplicate name (names must be unique),"Anchepalya @ 12.891,77.459 [17 km from centre]; dropped @ 13.058,77.480 [16 km]"
+Balaji Layout,neighborhood,duplicate name (names must be unique),"Balaji Layout @ 13.001,77.624 [5 km from centre]; dropped @ 12.926,77.607 [5 km]"
+Balaji Layout,neighborhood,duplicate name (names must be unique),"Balaji Layout @ 13.001,77.624 [5 km from centre]; dropped @ 12.964,77.734 [15 km]"
+Balaji Layout,neighborhood,duplicate name (names must be unique),"Balaji Layout @ 13.001,77.624 [5 km from centre]; dropped @ 12.999,77.439 [17 km]"
+Banahalli,neighborhood,duplicate name (names must be unique),"Banahalli @ 12.798,77.700 [22 km from centre]; dropped @ 12.908,77.818 [25 km]"
+Central Excise Layout,neighborhood,duplicate name (names must be unique),"Central Excise Layout @ 12.974,77.533 [7 km from centre]; dropped @ 13.040,77.581 [8 km]"
+CQAL Layout,neighborhood,duplicate name (names must be unique),"CQAL Layout @ 13.064,77.583 [10 km from centre]; dropped @ 13.107,77.568 [15 km]"
+Dollars Colony,neighborhood,duplicate name (names must be unique),"Dollars Colony @ 12.904,77.596 [8 km from centre]; dropped @ 13.041,77.568 [8 km]"
+Eshwara Layout,neighborhood,duplicate name (names must be unique),"Eshwara Layout @ 12.974,77.634 [4 km from centre]; dropped @ 12.892,77.576 [9 km]"
+Guddadahalli,neighborhood,duplicate name (names must be unique),"Guddadahalli @ 12.958,77.546 [5 km from centre]; dropped @ 13.142,77.462 [24 km]"
+HMT Layout,neighborhood,duplicate name (names must be unique),"HMT Layout @ 13.028,77.592 [6 km from centre]; dropped @ 13.036,77.503 [12 km]"
+HMT Layout,neighborhood,duplicate name (names must be unique),"HMT Layout @ 13.028,77.592 [6 km from centre]; dropped @ 13.085,77.563 [13 km]"
+ITI Colony,microhood,duplicate name (names must be unique),"ITI Colony @ 13.034,77.568 [7 km from centre]; dropped @ 13.009,77.687 [11 km]"
+ITI Layout,neighborhood,duplicate name (names must be unique),"ITI Layout @ 13.005,77.605 [4 km from centre]; dropped @ 12.901,77.641 [9 km]"
+ITI Layout,neighborhood,duplicate name (names must be unique),"ITI Layout @ 13.005,77.605 [4 km from centre]; dropped @ 12.967,77.502 [10 km]"
+JC Nagar,microhood,duplicate name (names must be unique),"JC Nagar @ 13.004,77.539 [7 km from centre]; dropped @ 13.008,77.595 [4 km]"
+Judicial Layout,microhood,duplicate name (names must be unique),"Judicial Layout @ 12.866,77.537 [13 km from centre]; dropped @ 13.084,77.586 [12 km]"
+Kaverappa Layout,neighborhood,duplicate name (names must be unique),"Kaverappa Layout @ 12.991,77.595 [2 km from centre]; dropped @ 12.937,77.701 [12 km]"
+Kaveri Layout,neighborhood,duplicate name (names must be unique),"Kaveri Layout @ 12.973,77.527 [7 km from centre]; dropped @ 13.096,77.560 [14 km]"
+KEB Layout,neighborhood,duplicate name (names must be unique),"KEB Layout @ 13.031,77.580 [7 km from centre]; dropped @ 13.125,77.582 [17 km]"
+Kenchenahalli,neighborhood,duplicate name (names must be unique),"Kenchenahalli @ 12.927,77.513 [10 km from centre]; dropped @ 13.120,77.585 [17 km]"
+Krishnappa Layout,neighborhood,duplicate name (names must be unique),"Krishnappa Layout @ 12.923,77.530 [9 km from centre]; dropped @ 12.907,77.693 [13 km]"
+Krishnarajapura,neighborhood,duplicate name (names must be unique),"Krishnarajapura @ 13.142,77.542 [20 km from centre]; dropped @ 12.837,77.430 [23 km]"
+Krishnarajapura,neighborhood,duplicate name (names must be unique),"Krishnarajapura @ 13.142,77.542 [20 km from centre]; dropped @ 13.124,77.400 [27 km]"
+Krishnasagara,neighborhood,duplicate name (names must be unique),"Krishnasagara @ 13.142,77.555 [19 km from centre]; dropped @ 12.782,77.752 [27 km]"
+LBS Nagar,neighborhood,duplicate name (names must be unique),"LBS Nagar @ 12.976,77.632 [4 km from centre]; dropped @ 13.066,77.640 [12 km]"
+LIC Colony,neighborhood,duplicate name (names must be unique),"LIC Colony @ 12.969,77.654 [6 km from centre]; dropped @ 12.913,77.585 [7 km]"
+Maruthi Layout,neighborhood,duplicate name (names must be unique),"Maruthi Layout @ 12.920,77.607 [6 km from centre]; dropped @ 12.963,77.708 [12 km]"
+Maruthi Nagara,neighborhood,duplicate name (names must be unique),"Maruthi Nagara @ 12.922,77.614 [6 km from centre]; dropped @ 13.057,77.581 [10 km]"
+Maruthi Nagara,neighborhood,duplicate name (names must be unique),"Maruthi Nagara @ 12.922,77.614 [6 km from centre]; dropped @ 12.938,77.481 [13 km]"
+Maruthi Nagara,neighborhood,duplicate name (names must be unique),"Maruthi Nagara @ 12.922,77.614 [6 km from centre]; dropped @ 13.108,77.607 [15 km]"
+Muneshwara Layout,neighborhood,duplicate name (names must be unique),"Muneshwara Layout @ 13.018,77.672 [10 km from centre]; dropped @ 13.097,77.541 [15 km]"
+Nellukunte,neighborhood,duplicate name (names must be unique),"Nellukunte @ 13.148,77.596 [20 km from centre]; dropped @ 13.223,77.542 [28 km]"
+NGEF Layout,neighborhood,duplicate name (names must be unique),"NGEF Layout @ 13.038,77.575 [8 km from centre]; dropped @ 12.959,77.509 [9 km]"
+Ramagondanahalli,microhood,duplicate name (names must be unique),"Ramagondanahalli @ 13.120,77.559 [17 km from centre]; dropped @ 12.956,77.741 [16 km]"
+Ramasandra,neighborhood,duplicate name (names must be unique),"Ramasandra @ 12.945,77.467 [14 km from centre]; dropped @ 12.806,77.615 [19 km]"
+Sapthagiri Layout,neighborhood,duplicate name (names must be unique),"Sapthagiri Layout @ 12.922,77.536 [8 km from centre]; dropped @ 13.037,77.496 [13 km]"
+Shigehalli,neighborhood,duplicate name (names must be unique),"Shigehalli @ 12.978,77.447 [16 km from centre]; dropped @ 13.012,77.763 [19 km]"
+Siddapura,neighborhood,duplicate name (names must be unique),"Siddapura @ 12.946,77.592 [3 km from centre]; dropped @ 12.954,77.731 [15 km]"
+Teacher's Colony,neighborhood,duplicate name (names must be unique),"Teacher's Colony @ 12.996,77.537 [7 km from centre]; dropped @ 12.915,77.568 [7 km]"
+Teacher's Colony,neighborhood,duplicate name (names must be unique),"Teacher's Colony @ 12.996,77.537 [7 km from centre]; dropped @ 12.919,77.634 [7 km]"
+Teacher's Colony,neighborhood,duplicate name (names must be unique),"Teacher's Colony @ 12.996,77.537 [7 km from centre]; dropped @ 12.956,77.515 [9 km]"
+Telecom Layout,neighborhood,duplicate name (names must be unique),"Telecom Layout @ 12.966,77.547 [5 km from centre]; dropped @ 13.069,77.615 [11 km]"
+Vishweshwaraiah Enclave,neighborhood,duplicate name (names must be unique),"Vishweshwaraiah Enclave @ 13.067,77.533 [13 km from centre]; dropped @ 13.229,77.621 [29 km]"
+Thippasandra,microhood,duplicate name (names must be unique),"Thippasandra @ 12.974,77.651 [6 km from centre]; dropped @ 12.874,77.558 [11 km]"
